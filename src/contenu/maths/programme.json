@@ -1,0 +1,685 @@
+[
+ {
+  "id": "nombres-et-calculs",
+  "titre": "Nombres et calculs",
+  "chapitres": [
+   {
+    "id": "operations",
+    "titre": "Opérations",
+    "objectifs": [
+     {
+      "id": "operations.1",
+      "titre": "Additionner, soustraire, multiplier et diviser pour résoudre des problèmes et contrôler la vraisemblance de son résultat",
+      "detail": "19,8 × 5,1 doit donner un résultat proche de 20 × 5 = 100."
+     },
+     {
+      "id": "operations.2",
+      "titre": "Connaître le sens et les situations d'emploi de ces opérations",
+      "detail": "savoir laquelle choisir."
+     },
+     {
+      "id": "operations.3",
+      "titre": "Diviser par un nombre décimal",
+      "detail": "par exemple 7,2 ÷ 0,3 = 24."
+     },
+     {
+      "id": "operations.4",
+      "titre": "Enchaîner des opérations",
+      "detail": ""
+     },
+     {
+      "id": "operations.5",
+      "titre": "Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, avec ou sans parenthèses",
+      "detail": "le programme « choisir 4, ajouter 3, multiplier le tout par 5 » s'écrit (4 + 3) × 5."
+     },
+     {
+      "id": "operations.6",
+      "titre": "Nommer un calcul, distinguer sommes et produits, termes et facteurs",
+      "detail": "Les termes s'additionnent, les facteurs se multiplient. Un calcul porte le nom de sa dernière opération. 3 + 4 × 5 est une somme ; (3 + 4) × 5 est un produit."
+     },
+     {
+      "id": "operations.7",
+      "titre": "Connaître et utiliser les priorités opératoires",
+      "detail": "Sans parenthèses, multiplications et divisions passent avant additions et soustractions. 3 + 4 × 5 = 3 + 20 = 23, alors que (3 + 4) × 5 = 7 × 5 = 35."
+     },
+     {
+      "id": "operations.8",
+      "titre": "Connaître et utiliser la distributivité simple sur des exemples numériques",
+      "detail": "7 × 12 = 7 × (10 + 2) = 7 × 10 + 7 × 2 = 84."
+     },
+     {
+      "id": "operations.9",
+      "titre": "Utiliser les notions de multiples et diviseurs",
+      "detail": "35 = 5 × 7, donc 35 est un multiple de 5 et de 7 ; 5 et 7 sont des diviseurs de 35."
+     },
+     {
+      "id": "operations.10",
+      "titre": "Connaître les critères de divisibilité par 3 et par 9",
+      "detail": "Un nombre est divisible par 3 (ou par 9) quand la somme de ses chiffres l'est. 252 est divisible par 9 et par 3, car 2 + 5 + 2 = 9."
+     },
+     {
+      "id": "operations.11",
+      "titre": "Mobiliser un algorithme dans le cadre du calcul numérique",
+      "detail": "suivre une suite d'étapes précises. Le programme ne dit pas lequel."
+     }
+    ],
+    "automatismes": "Utiliser les critères de divisibilité par 2, 5 et 10, vus en CM1 et CM2. Trouver le quotient et le reste d'une division euclidienne (division entière, avec un reste) : savoir que 17 = 3 × 5 + 2. Écrire un nombre entier comme produit de deux nombres différents de 1, grâce aux tables : 21 = 3 × 7. Calculer des produits liés aux tables : 0,6 × 7 = 4,2 ; 40 × 0,03 = 1,2. Multiplier et diviser par 10, 100 ou 1 000. Additionner et soustraire des décimaux : 2,7 + 1,4 = 4,1 ; 3,4 − 0,8 = 2,6.",
+    "prolongements": "la notion de nombre premier (nombre entier qui a exactement deux diviseurs, 1 et lui-même), l'existence d'une infinité de nombres premiers, le crible d'Ératosthène."
+   },
+   {
+    "id": "nombres-relatifs",
+    "titre": "Nombres relatifs",
+    "objectifs": [
+     {
+      "id": "nombres-relatifs.1",
+      "titre": "Définir les nombres relatifs",
+      "detail": "les nombres positifs et les nombres négatifs, comme 7, −3 ou −2,5."
+     },
+     {
+      "id": "nombres-relatifs.2",
+      "titre": "Définir l'opposé et la valeur absolue d'un nombre",
+      "detail": "La valeur absolue est la distance à zéro. Deux nombres opposés, comme 4 et −4, ont la même valeur absolue (ici 4) et des signes contraires."
+     },
+     {
+      "id": "nombres-relatifs.3",
+      "titre": "Définir la notion de nombre positif, strictement positif, négatif, strictement négatif",
+      "detail": "Positif : supérieur ou égal à 0. Strictement positif : supérieur à 0. De même pour négatif. Zéro est donc à la fois positif et négatif."
+     },
+     {
+      "id": "nombres-relatifs.4",
+      "titre": "Utiliser les nombres relatifs pour représenter des grandeurs qui peuvent prendre des valeurs inférieures à zéro (température, temps, altitude, etc.), en particulier pour résoudre des problèmes",
+      "detail": ""
+     },
+     {
+      "id": "nombres-relatifs.5",
+      "titre": "Sur une droite graduée, lire et placer un point dont l'abscisse est un nombre relatif",
+      "detail": ""
+     },
+     {
+      "id": "nombres-relatifs.6",
+      "titre": "Comparer et ranger dans l'ordre croissant et décroissant des nombres décimaux relatifs",
+      "detail": "dans l'ordre croissant, du plus petit au plus grand : −7 < −2,5 < 0 < 1,3."
+     },
+     {
+      "id": "nombres-relatifs.7",
+      "titre": "Additionner deux nombres décimaux relatifs",
+      "detail": "(−3) + 5 = 2 ; (−3) + (−5) = −8 ; 2,5 + (−4) = −1,5."
+     },
+     {
+      "id": "nombres-relatifs.8",
+      "titre": "Additionner plusieurs nombres décimaux relatifs",
+      "detail": "comme (−3) + 7 + (−2) = 2."
+     },
+     {
+      "id": "nombres-relatifs.9",
+      "titre": "Soustraire deux nombres décimaux relatifs",
+      "detail": "Soustraire un nombre revient à ajouter son opposé. 3 − (−5) = 3 + 5 = 8 ; (−2) − 6 = (−2) + (−6) = −8."
+     },
+     {
+      "id": "nombres-relatifs.10",
+      "titre": "Connaître et justifier les cas où des parenthèses sont indispensables au sens des écritures",
+      "detail": "on écrit 5 + (−3) et non 5 + −3, car deux signes ne se suivent pas."
+     },
+     {
+      "id": "nombres-relatifs.11",
+      "titre": "Simplifier l'écriture de sommes comportant des parenthèses",
+      "detail": "(+5) + (−3) − (−2) s'écrit plus simplement 5 − 3 + 2."
+     },
+     {
+      "id": "nombres-relatifs.12",
+      "titre": "Enchaîner additions et soustractions de décimaux relatifs",
+      "detail": "comme −4 + 7 − 2,5 = 0,5."
+     },
+     {
+      "id": "nombres-relatifs.13",
+      "titre": "Résoudre des problèmes mobilisant addition et soustraction de nombres décimaux relatifs",
+      "detail": "il fait −3 °C, puis la température monte de 8 °C : il fait alors 5 °C, car −3 + 8 = 5."
+     }
+    ],
+    "automatismes": "Additionner, soustraire et multiplier des nombres décimaux à une ou deux décimales. Savoir qu'une addition à trou se complète par une soustraction : pour 2 + … = 7, on calcule 7 − 2.",
+    "prolongements": "les premières apparitions des nombres négatifs, avec Brahmagupta (600), alors que leur existence était encore niée au XVIIe siècle."
+   },
+   {
+    "id": "nombres-rationnels",
+    "titre": "Nombres rationnels",
+    "objectifs": [
+     {
+      "id": "nombres-rationnels.1",
+      "titre": "Comparer des fractions",
+      "detail": "avec le même dénominateur, 2/3 = 8/12 et 3/4 = 9/12, donc 2/3 < 3/4."
+     },
+     {
+      "id": "nombres-rationnels.2",
+      "titre": "Additionner et soustraire des fractions de dénominateurs quelconques",
+      "detail": "on écrit d'abord les fractions avec le même dénominateur : 2/3 + 1/4 = 8/12 + 3/12 = 11/12."
+     },
+     {
+      "id": "nombres-rationnels.3",
+      "titre": "Résoudre des problèmes avec des additions et soustractions de fractions",
+      "detail": "si l'on mange 1/4 d'un gâteau à midi et 1/3 le soir, on en a mangé 1/4 + 1/3 = 7/12."
+     }
+    ],
+    "automatismes": "Entretenir la connaissance et l'utilisation des tables de multiplication. ; Entretenir l'écriture décimale de fractions simples : 1/2 = 0,5 ; 1/4 = 0,25 ; 3/4 = 0,75 ; 3/2 = 1,5 ; 4/2 = 2 ; 5/2 = 2,5 ; 1/10 = 0,1 ; 100/100 = 1 ; 7/1 = 7. ; Voir 7/3 comme le quotient qui complète 3 × … = 7 : ainsi, 3 × 7/3 = 7. ; Lire l'abscisse d'un point sur une droite graduée en tiers, en quarts, en moitiés, en dixièmes. ; Reconnaître des fractions égales : 2/3 = 10/15 ; 4/7 = 8/14. ; Comparer deux fractions : 2/7 < 5/7 ; 8/12 > 8/21 ; 3/4 > 7/18 ; 8/3 > 6/7. ; Écrire une fraction comme somme d'un entier et d'une fraction inférieure à 1 : 17/5 = 3 + 2/5. ; Additionner et soustraire des fractions simples :3/5 + 4/5 = 7/5 ; 1 − 2/3 = 1/3 ; 4/7 − 2/21 = 10/21 ; 3 + 2/5 = 17/5 ; 2/5 + 1/4 = 13/20. ; Prendre une fraction simple d'un nombre : le 1/3 de 18 est 6 ; le 1/4 de 12 est 3. ; Prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité. ; Écrire un même nombre sous plusieurs formes : 1,2 = 12/10 = 6/5 = 1 + 1/5 = 120 % = 120/100.",
+    "prolongements": ""
+   },
+   {
+    "id": "puissances",
+    "titre": "Puissances",
+    "objectifs": [
+     {
+      "id": "puissances.1",
+      "titre": "Découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube",
+      "detail": "le carré de 5 est 5² = 5 × 5 = 25 ; le cube de 2 est 2³ = 2 × 2 × 2 = 8."
+     },
+     {
+      "id": "puissances.2",
+      "titre": "Connaître les carrés des entiers de 0 à 12",
+      "detail": "0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121 et 144."
+     },
+     {
+      "id": "puissances.3",
+      "titre": "Connaître le cube de 10",
+      "detail": "10³ = 10 × 10 × 10 = 1 000."
+     },
+     {
+      "id": "puissances.4",
+      "titre": "Savoir écrire un nombre sous la forme d'une puissance 2 ou 3",
+      "detail": "par exemple 49 = 7² et 27 = 3³."
+     },
+     {
+      "id": "puissances.5",
+      "titre": "Calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits",
+      "detail": "3 × 2² + 5 = 3 × 4 + 5 = 17."
+     },
+     {
+      "id": "puissances.6",
+      "titre": "Calculer la valeur d'une expression littérale contenant une puissance simple",
+      "detail": "pour x = 3, x² + 1 = 3² + 1 = 10."
+     }
+    ],
+    "automatismes": "Entretenir les tables de multiplication. Connaître les unités d'aire et de volume, comme le cm² et le m² pour les aires, le cm³ et le m³ pour les volumes.",
+    "prolongements": ""
+   },
+   {
+    "id": "calcul-litteral-et-algebrique",
+    "titre": "Calcul littéral et algébrique",
+    "objectifs": [
+     {
+      "id": "calcul-litteral-et-algebrique.1",
+      "titre": "Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.)",
+      "detail": "pour un entier n, le double est 2 × n, le carré n², le successeur (l'entier suivant) n + 1."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.2",
+      "titre": "Calculer la valeur d'une expression littérale par substitution",
+      "detail": "en remplaçant x par 4, 3x + 2 = 3 × 4 + 2 = 14."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.3",
+      "titre": "Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse",
+      "detail": "2x + 1 = 7 est vraie pour x = 3 (2 × 3 + 1 = 7) et fausse pour x = 2 (2 × 2 + 1 = 5)."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.4",
+      "titre": "Déterminer si une expression littérale est une somme ou un produit",
+      "detail": "3x + 2 est une somme ; 5(x + 4) est un produit."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.5",
+      "titre": "Exploiter les relations k(a + b) = ka + kb ou k(a − b) = ka − kb pour factoriser ou développer une expression littérale",
+      "detail": "développer : 3(x + 2) = 3x + 6 ; factoriser : 5x − 15 = 5(x − 3)."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.6",
+      "titre": "Réduire une expression littérale de la forme ax + b, où a et b sont des nombres décimaux",
+      "detail": "l'écrire le plus simplement possible. 2x + 3 + 1,5x − 1 = 3,5x + 2."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.7",
+      "titre": "Démontrer une propriété générale par le calcul littéral",
+      "detail": "la somme de trois entiers qui se suivent est toujours un multiple de 3 :n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.8",
+      "titre": "Utiliser un contre-exemple pour démontrer qu'une assertion est fausse",
+      "detail": "« Tout multiple de 3 est un multiple de 6 » est faux : 9 est un multiple de 3, mais pas de 6."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.9",
+      "titre": "Formuler des conjectures en s'appuyant sur un langage algorithmique ou un tableur",
+      "detail": "Un programme ou un tableur (logiciel de calcul en tableaux) permet de faire vite de nombreux essais."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.10",
+      "titre": "Donner à la lettre le statut d'inconnue",
+      "detail": "elle désigne alors un nombre que l'on cherche."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.11",
+      "titre": "Modéliser des problèmes relevant des opérations à trous par des équations du type ax = c ou du type x + b = c",
+      "detail": "« 4 cahiers identiques coûtent 10 € : quel est le prix d'un cahier ? » s'écrit 4x = 10."
+     },
+     {
+      "id": "calcul-litteral-et-algebrique.12",
+      "titre": "Résoudre des équations du type ax = c ou x + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses",
+      "detail": "x + 5 = 12 donne x = 12 − 5 = 7 ; 4x = 10 donne x = 10 ÷ 4 = 2,5."
+     }
+    ],
+    "automatismes": "Repérer des régularités dans une suite de motifs qui évolue d'étape en étape, et la poursuivre. Trouver le nombre d'éléments du motif à une étape donnée. Repérer la structure d'un motif à l'aide d'une régularité. Connaître le nombre quotient (voir « Nombres rationnels »).",
+    "prolongements": "Al Khwarizmi, pour qui résoudre un problème fait appel à la « chose » que l'on cherche ; ce qui distingue chez lui la résolution des équations du type x + b = c (« al-jabr ») et du type ax = c (« al-hatt »)."
+   }
+  ],
+  "intro": "L'élève découvre les nombres relatifs et commence à calculer avec des lettres. Le programme insiste : les techniques de calcul ne suffisent pas, chaque opération doit servir à résoudre des problèmes."
+ },
+ {
+  "id": "espace-et-geometrie",
+  "titre": "Espace et géométrie",
+  "chapitres": [
+   {
+    "id": "reperage-sur-une-droite-et-dans-le-plan",
+    "titre": "Repérage sur une droite et dans le plan",
+    "objectifs": [
+     {
+      "id": "reperage-sur-une-droite-et-dans-le-plan.1",
+      "titre": "Sur une droite graduée, lire l'abscisse d'un point donné et placer un point d'abscisse donnée",
+      "detail": ""
+     },
+     {
+      "id": "reperage-sur-une-droite-et-dans-le-plan.2",
+      "titre": "Dans le plan muni d'un repère orthogonal, lire les coordonnées d'un point donné et placer un point de coordonnées données",
+      "detail": "A(3 ; −2) a pour abscisse 3, lue sur l'axe horizontal, et pour ordonnée −2, lue sur l'axe vertical."
+     }
+    ],
+    "automatismes": "Sur une demi-droite graduée, placer un point dont l'abscisse est un nombre décimal et repérer un nombre décimal.",
+    "prolongements": ""
+   },
+   {
+    "id": "representation-de-l-espace",
+    "titre": "Représentation de l'espace",
+    "objectifs": [
+     {
+      "id": "representation-de-l-espace.1",
+      "titre": "Construire et mettre en relation différentes représentations en perspective cavalière des solides suivants : pavé droit, cube, cylindre de révolution, prisme droit",
+      "detail": "La perspective cavalière dessine un solide à plat en donnant l'impression du volume. Un prisme droit a deux bases identiques, qui sont des polygones, et des faces latérales rectangulaires."
+     },
+     {
+      "id": "representation-de-l-espace.2",
+      "titre": "Savoir mettre en relation une représentation en perspective cavalière et un patron d'un pavé, d'un prisme droit ou d'un cylindre de révolution",
+      "detail": "Un patron est une figure plane qui, découpée et pliée, donne le solide."
+     },
+     {
+      "id": "representation-de-l-espace.3",
+      "titre": "Calculer le volume du cube, du pavé droit, du prisme droit",
+      "detail": "Pavé droit : longueur × largeur × hauteur. Prisme droit : aire de la base × hauteur. un pavé de 5 cm sur 3 cm sur 2 cm a un volume de 5 × 3 × 2 = 30 cm³."
+     },
+     {
+      "id": "representation-de-l-espace.4",
+      "titre": "Connaître et convertir des unités usuelles (volume et capacité)",
+      "detail": "1 L = 1 dm³ ; 1 mL = 1 cm³ ; 1 m³ = 1 000 L."
+     },
+     {
+      "id": "representation-de-l-espace.5",
+      "titre": "Calculer l'aire du disque, le volume du cylindre de révolution",
+      "detail": "Aire du disque de rayon r : π × r², où le nombre π (« pi ») vaut environ 3,14. Volume du cylindre : aire de la base × hauteur. un disque de rayon 3 cm a une aire de π × 3² = 9π, soit environ 28,3 cm²."
+     }
+    ],
+    "automatismes": "Reconnaître des vues (de dessus, de dessous, etc.) d'empilements de cubes. Dénombrer les cubes d'un empilement. Reconnaître un cube ou un pavé représenté en perspective cavalière. Reconnaître un patron de cube.",
+    "prolongements": "les solides de Platon et la formule d'Euler ; les œuvres d'Escher, qui jouent sur la perception de l'espace et des volumes."
+   },
+   {
+    "id": "transformations",
+    "titre": "Transformations",
+    "objectifs": [
+     {
+      "id": "transformations.1",
+      "titre": "Définir le demi-tour, ou symétrie centrale",
+      "detail": "Cette transformation fait tourner une figure d'un demi-tour autour d'un point, le centre. Le symétrique d'un point A par rapport à un point O est le point B tel que O soit le milieu du segment [AB]."
+     },
+     {
+      "id": "transformations.2",
+      "titre": "Connaître les propriétés du demi-tour",
+      "detail": "Le texte ne les énumère pas. une figure et son symétrique ont les mêmes longueurs, les mêmes angles et la même aire ; une droite et sa symétrique sont parallèles."
+     }
+    ],
+    "automatismes": "Reconnaître et construire le symétrique d'une figure par symétrie axiale sur quadrillage, l'axe étant vertical, horizontal ou en diagonale. Construire sur feuille blanche le symétrique d'un point ou d'une figure par rapport à un axe.",
+    "prolongements": "rosaces et pavages dans l'art du Moyen Âge ; formes vues dans la nature (flocon, alvéoles d'abeilles, fleurs)."
+   },
+   {
+    "id": "angles",
+    "titre": "Angles",
+    "objectifs": [
+     {
+      "id": "angles.1",
+      "titre": "Caractériser le parallélisme par les angles : angles alternes internes, angles correspondants",
+      "detail": "Ces angles apparaissent quand deux droites sont coupées par une troisième. Si les deux droites sont parallèles, deux angles alternes internes sont égaux, deux angles correspondants aussi. Inversement, si deux angles alternes internes (ou deux angles correspondants) sont égaux, les droites sont parallèles. si deux angles alternes internes mesurent tous les deux 50°, les deux droites sont parallèles."
+     }
+    ],
+    "automatismes": "Reconnaître et citer, sur une figure, un angle plein, plat, nul ou droit, des angles opposés par le sommet (face à face, formés par deux droites qui se coupent), adjacents (côte à côte, avec le même sommet et un côté commun), supplémentaires (leur somme vaut 180°), aigus (moins de 90°), obtus (entre 90° et 180°). Savoir qu'un angle droit mesure 90° et un angle plat 180°. Reconnaître une bissectrice (elle partage un angle en deux angles égaux). Connaître les angles de son équerre : 30°, 60° et 90°, ou 45°, 45° et 90°.",
+    "prolongements": "les Éléments d'Euclide (Livre I, proposition 27 ou 28)."
+   },
+   {
+    "id": "triangles",
+    "titre": "Triangles",
+    "objectifs": [
+     {
+      "id": "triangles.1",
+      "titre": "Connaître la somme des angles d'un triangle et savoir la démontrer",
+      "detail": "Elle vaut toujours 180°. si deux angles mesurent 50° et 60°, le troisième mesure 180° − 50° − 60° = 70°."
+     },
+     {
+      "id": "triangles.2",
+      "titre": "Construire des triangles à partir de données partielles",
+      "detail": "tracer le triangle ABC tel que AB = 6 cm, AC = 4 cm et BC = 5 cm."
+     },
+     {
+      "id": "triangles.3",
+      "titre": "Connaître les propriétés des médiatrices et du cercle circonscrit dans le cas de triangles particuliers",
+      "detail": "La médiatrice d'un segment le coupe en son milieu, à angle droit. Les trois médiatrices d'un triangle se coupent au centre du cercle circonscrit, qui passe par les trois sommets. Le texte ne dit pas de quels triangles particuliers il s'agit."
+     },
+     {
+      "id": "triangles.4",
+      "titre": "Calculer l'aire d'un triangle",
+      "detail": "Aire = base × hauteur ÷ 2. avec une base de 8 cm et une hauteur de 5 cm, l'aire est 8 × 5 ÷ 2 = 20 cm²."
+     },
+     {
+      "id": "triangles.5",
+      "titre": "Définir et tracer les hauteurs dans un triangle",
+      "detail": "Une hauteur passe par un sommet et est perpendiculaire au côté opposé."
+     },
+     {
+      "id": "triangles.6",
+      "titre": "Savoir que les hauteurs d'un triangle sont concourantes",
+      "detail": "elles passent par un même point."
+     },
+     {
+      "id": "triangles.7",
+      "titre": "Définir et tracer les médianes dans un triangle",
+      "detail": "(du sommet au milieu du côté opposé)."
+     },
+     {
+      "id": "triangles.8",
+      "titre": "Démontrer qu'une médiane partage un triangle en deux triangles d'aires égales",
+      "detail": "Ces deux triangles ont des bases de même longueur et la même hauteur."
+     },
+     {
+      "id": "triangles.9",
+      "titre": "Utiliser ces propriétés dans le cas de triangles particuliers",
+      "detail": "dans un triangle isocèle, la médiane et la hauteur issues du sommet principal sont confondues."
+     }
+    ],
+    "automatismes": "Reconnaître un triangle isocèle, équilatéral ou rectangle à partir d'un schéma codé, où des signes indiquent les longueurs égales et les angles droits. Connaître la somme des angles d'un triangle et calculer le 3e angle quand on connaît les deux autres. Connaître la notion de médiatrice et de cercle circonscrit.",
+    "prolongements": "la droite d'Euler et le cercle des neuf points ; la construction d'un pentagone régulier à la règle et au compas, en suivant un programme de construction ; celle d'ogives, en lien avec l'art gothique, de rosaces trilobées, du triangle de Reuleaux ; différents instruments de mesure."
+   },
+   {
+    "id": "parallelogrammes",
+    "titre": "Parallélogrammes",
+    "objectifs": [
+     {
+      "id": "parallelogrammes.1",
+      "titre": "Définir le parallélogramme",
+      "detail": "un quadrilatère dont les côtés opposés sont parallèles."
+     },
+     {
+      "id": "parallelogrammes.2",
+      "titre": "Construire des parallélogrammes",
+      "detail": ""
+     },
+     {
+      "id": "parallelogrammes.3",
+      "titre": "Connaître les propriétés caractéristiques des côtés opposés et des diagonales",
+      "detail": "Dans un parallélogramme, les côtés opposés ont la même longueur et les diagonales se coupent en leur milieu. Inversement, un quadrilatère dont les diagonales se coupent en leur milieu en est un."
+     },
+     {
+      "id": "parallelogrammes.4",
+      "titre": "Utiliser une propriété caractéristique sur les diagonales ou les côtés pour construire des parallélogrammes ou donner la nature du quadrilatère",
+      "detail": ""
+     },
+     {
+      "id": "parallelogrammes.5",
+      "titre": "Définir les parallélogrammes particuliers (rectangle, losange, carré)",
+      "detail": "Rectangle : quatre angles droits. Losange : quatre côtés de même longueur. Carré : à la fois rectangle et losange."
+     },
+     {
+      "id": "parallelogrammes.6",
+      "titre": "Connaître les propriétés caractéristiques",
+      "detail": "de ces parallélogrammes particuliers. un parallélogramme dont les diagonales ont la même longueur est un rectangle."
+     },
+     {
+      "id": "parallelogrammes.7",
+      "titre": "Savoir calculer l'aire d'un parallélogramme et de figures complexes",
+      "detail": "Aire du parallélogramme : base × hauteur. Une figure complexe se découpe en figures simples. avec une base de 6 cm et une hauteur de 4 cm, l'aire du parallélogramme est 6 × 4 = 24 cm²."
+     },
+     {
+      "id": "parallelogrammes.8",
+      "titre": "Résoudre des problèmes faisant appel à des conversions d'unités de longueur et d'unités d'aires",
+      "detail": "1 m = 100 cm, mais 1 m² = 100 × 100 = 10 000 cm²."
+     }
+    ],
+    "automatismes": "Reconnaître, en justifiant, un quadrilatère, un parallélogramme, un rectangle, un losange, un carré, un trapèze, un pentagone, un hexagone dans des figures complexes. Exploiter le codage d'une figure pour identifier des parallélogrammes particuliers.",
+    "prolongements": ""
+   }
+  ],
+  "intro": "En géométrie, le but principal est d'apprendre à raisonner et à prouver : mesurer sur une figure ne suffit plus pour affirmer qu'une chose est vraie."
+ },
+ {
+  "id": "organisation-et-gestion-de-donnees-et-probabilites",
+  "titre": "Organisation et gestion de données et probabilités",
+  "chapitres": [
+   {
+    "id": "statistiques",
+    "titre": "Statistiques",
+    "objectifs": [
+     {
+      "id": "statistiques.1",
+      "titre": "Recueillir et organiser des données",
+      "detail": ""
+     },
+     {
+      "id": "statistiques.2",
+      "titre": "Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage)",
+      "detail": "L'effectif est le nombre de fois où une valeur apparaît ; la fréquence est l'effectif divisé par l'effectif total. si 10 élèves sur 25 viennent à vélo, l'effectif est 10 et la fréquence 10/25 = 0,4 = 40 %."
+     },
+     {
+      "id": "statistiques.3",
+      "titre": "Lire et interpréter des informations présentées sous forme de tableaux, de diagrammes et de graphiques",
+      "detail": ""
+     },
+     {
+      "id": "statistiques.4",
+      "titre": "Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien",
+      "detail": "(des points placés dans un repère)."
+     },
+     {
+      "id": "statistiques.5",
+      "titre": "Choisir une représentation adaptée à ce qu'il convient de mettre en avant",
+      "detail": "un diagramme circulaire montre la part de chaque catégorie dans le total ; un diagramme en barres permet de comparer des effectifs."
+     },
+     {
+      "id": "statistiques.6",
+      "titre": "Calculer et interpréter la moyenne simple d'une série de données",
+      "detail": "On additionne les valeurs, puis on divise par leur nombre. La moyenne pondérée, où certaines valeurs comptent plus que d'autres, est au programme de 4e. la moyenne de 12, 15 et 9 est (12 + 15 + 9) ÷ 3 = 12."
+     }
+    ],
+    "automatismes": "",
+    "prolongements": "l'étude des diagrammes de Florence Nightingale."
+   },
+   {
+    "id": "probabilites",
+    "titre": "Probabilités",
+    "objectifs": [
+     {
+      "id": "probabilites.1",
+      "titre": "Aborder les questions relatives au hasard à partir de problèmes simples",
+      "detail": ""
+     },
+     {
+      "id": "probabilites.2",
+      "titre": "Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement",
+      "detail": "lancer un dé est une expérience aléatoire (son résultat ne peut pas être prévu) ; « obtenir 4 » est une issue (un résultat possible) ; « obtenir un nombre pair » est un évènement, réalisé par les issues 2, 4 et 6."
+     },
+     {
+      "id": "probabilites.3",
+      "titre": "Attribuer des probabilités dans des cas simples (équiprobabilité)",
+      "detail": "La probabilité d'un évènement est alors le nombre d'issues qui le réalisent, divisé par le nombre total d'issues. avec un dé équilibré à six faces, 3 issues sont paires : la probabilité d'un nombre pair est 3/6 = 1/2."
+     },
+     {
+      "id": "probabilites.4",
+      "titre": "Répéter matériellement une expérience aléatoire simple. Enregistrer les résultats observés dans un tableau d'effectifs et de fréquences",
+      "detail": "sur 50 lancers d'une pièce, 27 « pile » donnent une fréquence de 27/50 = 0,54 = 54 %."
+     }
+    ],
+    "automatismes": "Placer sur une échelle de probabilité, graduée de 0 à 1, des évènements comme : un évènement impossible (0) ; un évènement certain (1) ; obtenir pile en lançant une pièce équilibrée (1/2) ; obtenir une valeur donnée en lançant un dé équilibré (1/6 avec un dé à six faces) ; obtenir une couleur de boule lors d'un tirage dans une urne (selon son contenu) ; ne pas obtenir la bonne combinaison au loto (très proche de 1) ; obtenir 10 fois de suite la valeur 1 en lançant un dé à six faces (très proche de 0). Donner la probabilité des cinq premiers sous forme de fraction, de nombre décimal et de pourcentage : 1/2 = 0,5 = 50 %. Relier une expression comme « une chance sur quatre » à la probabilité 1/4.",
+    "prolongements": ""
+   }
+  ],
+  "intro": "L'élève utilise des données, les représente, les interprète et les compare. Ce travail développe son esprit critique et le met en garde contre les présentations trompeuses."
+ },
+ {
+  "id": "proportionnalite-fonctions",
+  "titre": "Proportionnalité, fonctions",
+  "chapitres": [
+   {
+    "id": "proportionnalite",
+    "titre": "Proportionnalité",
+    "objectifs": [
+     {
+      "id": "proportionnalite.1",
+      "titre": "Utiliser des proportions, des pourcentages",
+      "detail": "3 élèves sur 4, c'est la proportion 3/4, soit 75 %."
+     },
+     {
+      "id": "proportionnalite.2",
+      "titre": "Calculer, appliquer des proportions, des pourcentages",
+      "detail": "12 filles dans une classe de 30 élèves : 12/30 = 0,4 = 40 % ; 20 % de 150 € : 0,2 × 150 = 30 €."
+     },
+     {
+      "id": "proportionnalite.3",
+      "titre": "Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles)",
+      "detail": "Deux grandeurs sont proportionnelles quand on passe toujours de l'une à l'autre en multipliant par un même nombre, le coefficient de proportionnalité. le prix payé est proportionnel à la masse achetée ; la taille d'un enfant ne l'est pas à son âge."
+     },
+     {
+      "id": "proportionnalite.4",
+      "titre": "Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.)",
+      "detail": "à 2,50 € le kilogramme, 3 kg coûtent 3 × 2,50 = 7,50 € ; à 60 km/h de moyenne, on parcourt 150 km en 2,5 h ; sur un plan à l'échelle 1/100, 1 cm représente 100 cm, soit 1 m."
+     },
+     {
+      "id": "proportionnalite.5",
+      "titre": "Représenter une situation de proportionnalité par un tableau ou un graphique",
+      "detail": ""
+     },
+     {
+      "id": "proportionnalite.6",
+      "titre": "Reconnaître une situation de proportionnalité à partir d'un tableau ou d'un graphique",
+      "detail": "Dans le tableau, on passe d'une ligne à l'autre en multipliant toujours par le même nombre. Sur le graphique, les points sont alignés avec l'origine du repère."
+     },
+     {
+      "id": "proportionnalite.7",
+      "titre": "Reconnaître graphiquement qu'un nuage de points est ou n'est pas associé à une situation de proportionnalité entre données discrètes",
+      "detail": "Un nuage de points est un ensemble de points isolés dans un repère ; des données discrètes sont des valeurs séparées, comme un nombre d'objets."
+     }
+    ],
+    "automatismes": "Reconnaître si une situation relève ou non de la proportionnalité. Dans des situations simples, choisir une procédure adaptée : utiliser la linéarité (multiplier ou diviser les deux grandeurs par un même nombre, additionner des quantités) ou revenir à l'unité. Les exemples du programme : à partir d'une recette pour 4 personnes, donner les quantités pour 2, 8 ou 6 personnes, ou dire comment les trouver ; connaissant le prix d'un kilogramme de tomates, calculer celui de 3 kg ou de 4,3 kg ; calculer le pourcentage de voix de chaque candidat à une élection de délégués (6, 12, 3 et 3 voix sur 24, soit 25 %, 50 %, 12,5 % et 12,5 %).",
+    "prolongements": ""
+   },
+   {
+    "id": "fonctions",
+    "titre": "Fonctions",
+    "objectifs": [
+     {
+      "id": "fonctions.1",
+      "titre": "Introduire l'expression « en fonction de » dans des contextes concrets ou mathématiques",
+      "detail": "le prix à payer en fonction de la masse achetée ; le périmètre d'un carré en fonction de son côté."
+     },
+     {
+      "id": "fonctions.2",
+      "titre": "Produire un tableau de valeurs",
+      "detail": "pour plusieurs valeurs d'une grandeur, il donne les valeurs correspondantes de l'autre."
+     },
+     {
+      "id": "fonctions.3",
+      "titre": "Lire et interpréter un tableau de valeurs",
+      "detail": ""
+     },
+     {
+      "id": "fonctions.4",
+      "titre": "Placer dans un repère orthogonal donné des points correspondant à un tableau de valeurs",
+      "detail": ""
+     },
+     {
+      "id": "fonctions.5",
+      "titre": "Lire et interpréter un graphique cartésien donné par une courbe ou un nuage de points",
+      "detail": ""
+     },
+     {
+      "id": "fonctions.6",
+      "titre": "Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d'une formule",
+      "detail": "le périmètre d'un carré de côté c est 4 × c : pour des côtés de 1, 2 et 3 cm, il vaut 4, 8 et 12 cm."
+     },
+     {
+      "id": "fonctions.7",
+      "titre": "Produire une formule simple représentant la dépendance de deux grandeurs",
+      "detail": "à 3 € le ticket, le prix de n tickets est 3 × n euros."
+     },
+     {
+      "id": "fonctions.8",
+      "titre": "Caractériser graphiquement la proportionnalité",
+      "detail": "elle se reconnaît à des points alignés sur une droite qui passe par l'origine du repère."
+     }
+    ],
+    "automatismes": "",
+    "prolongements": ""
+   }
+  ],
+  "intro": "La proportionnalité garde une place centrale. Elle prépare une idée nouvelle, celle de fonction, qui décrit comment une grandeur dépend d'une autre."
+ },
+ {
+  "id": "la-pensee-informatique",
+  "titre": "La pensée informatique",
+  "chapitres": [
+   {
+    "id": "la-pensee-informatique",
+    "titre": "La pensée informatique",
+    "objectifs": [
+     {
+      "id": "la-pensee-informatique.1",
+      "titre": "Manipuler des instructions simples et les séquencer",
+      "detail": "c'est-à-dire les placer l'une après l'autre, dans le bon ordre."
+     },
+     {
+      "id": "la-pensee-informatique.2",
+      "titre": "Identifier les entrées et sorties d'un programme",
+      "detail": "ce qu'on lui fournit (un nombre saisi au clavier) et ce qu'il produit (un résultat affiché)."
+     },
+     {
+      "id": "la-pensee-informatique.3",
+      "titre": "Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs",
+      "detail": ""
+     },
+     {
+      "id": "la-pensee-informatique.4",
+      "titre": "Calculer la valeur de formules à l'aide d'une suite d'instructions dans un langage de programmation par blocs",
+      "detail": ""
+     },
+     {
+      "id": "la-pensee-informatique.5",
+      "titre": "Prévoir la valeur d'une expression informatique avant son exécution",
+      "detail": "c'est-à-dire avant de lancer le programme."
+     },
+     {
+      "id": "la-pensee-informatique.6",
+      "titre": "Analyser un programme simple donné et modifier ses paramètres",
+      "detail": "comprendre ce qu'il fait, puis changer certaines valeurs."
+     },
+     {
+      "id": "la-pensee-informatique.7",
+      "titre": "Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois",
+      "detail": "« répéter 4 fois : avancer, puis tourner d'un quart de tour » fait tracer un carré."
+     }
+    ],
+    "automatismes": "",
+    "prolongements": ""
+   }
+  ],
+  "intro": "La pensée informatique est abordée par l'algorithmique, avec un langage de programmation par blocs, où les instructions s'assemblent comme des pièces de puzzle."
+ }
+]

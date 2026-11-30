@@ -1,0 +1,164 @@
+[
+ {
+  "fichier": "galaxie.jpg",
+  "titre": "Les « Falaises cosmiques » de la nébuleuse de la Carène, vues par le télescope spatial James Webb",
+  "auteur": "NASA, ESA, CSA, STScI",
+  "licence": "Domaine public (NASA/ESA/CSA/STScI)",
+  "source": "https://images.nasa.gov/details/carina_nebula",
+  "largeur": 1600,
+  "hauteur": 926
+ },
+ {
+  "fichier": "mars-globe.jpg",
+  "titre": "La planète Mars vue en entier (mosaïque d'images des sondes Viking)",
+  "auteur": "NASA/JPL/USGS",
+  "licence": "Domaine public (NASA) — fond noir élargi",
+  "source": "https://images.nasa.gov/details/PIA00407",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "saturne.jpg",
+  "titre": "Saturne et ses anneaux, photographiés par la sonde Cassini",
+  "auteur": "NASA/JPL/Space Science Institute",
+  "licence": "Domaine public (NASA)",
+  "source": "https://images.nasa.gov/details/PIA06193",
+  "largeur": 1800,
+  "hauteur": 919
+ },
+ {
+  "fichier": "terre.jpg",
+  "titre": "La Terre vue de l'espace (« Blue Marble » 2012, satellite Suomi NPP)",
+  "auteur": "NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring",
+  "licence": "Domaine public (NASA) — fond noir élargi",
+  "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001386",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "jupiter.jpg",
+  "titre": "Jupiter et sa Grande Tache rouge, photographiée par le télescope spatial Hubble (2017)",
+  "auteur": "NASA, ESA, A. Simon (GSFC)",
+  "licence": "Domaine public (NASA/ESA) — fond noir élargi",
+  "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000103",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "iss.jpg",
+  "titre": "La Station spatiale internationale en orbite au-dessus de la Terre (2018)",
+  "auteur": "NASA/Roscosmos",
+  "licence": "Domaine public (NASA)",
+  "source": "https://images.nasa.gov/details/iss056e201248",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "mars-sol.jpg",
+  "titre": "Paysage du mont Sharp sur Mars, photographié par le rover Curiosity (couleurs ajustées)",
+  "auteur": "NASA/JPL-Caltech/MSSS",
+  "licence": "Domaine public (NASA)",
+  "source": "https://images.nasa.gov/details/PIA19912",
+  "largeur": 1800,
+  "hauteur": 890
+ },
+ {
+  "fichier": "europe-lune.jpg",
+  "titre": "Europe, lune glacée de Jupiter, vue par la sonde Galileo",
+  "auteur": "NASA/JPL-Caltech/SETI Institute",
+  "licence": "Domaine public (NASA)",
+  "source": "https://images.nasa.gov/details/PIA19048",
+  "largeur": 1800,
+  "hauteur": 1330
+ },
+ {
+  "fichier": "venus.jpg",
+  "titre": "La surface de Vénus reconstituée grâce au radar de la sonde Magellan",
+  "auteur": "NASA/JPL",
+  "licence": "Domaine public (NASA) — fond noir élargi",
+  "source": "https://images.nasa.gov/details/PIA00104",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "lune-terre.jpg",
+  "titre": "« Lever de Terre » au-dessus de la Lune, photographié depuis Apollo 8 (1968)",
+  "auteur": "NASA / William Anders (Apollo 8)",
+  "licence": "Domaine public (NASA) — image recadrée",
+  "source": "https://images.nasa.gov/details/as08-14-2383",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "thermometre-gel.jpg",
+  "titre": "Thermomètre extérieur couvert de givre, indiquant une température négative",
+  "auteur": "Jacek Halicki",
+  "licence": "CC BY-SA 4.0 — image recadrée",
+  "source": "https://commons.wikimedia.org/wiki/File:2015_Szron_na_termometrze.jpg",
+  "largeur": 1600,
+  "hauteur": 1066
+ },
+ {
+  "fichier": "mer-morte.jpg",
+  "titre": "Rivage de la mer Morte couvert d'une croûte de sel (Jordanie, 2023)",
+  "auteur": "MENA Water Review",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Salt_crust_on_the_Dead_Sea_shore,_Jordan,_2023.jpg",
+  "largeur": 1600,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "everest.jpg",
+  "titre": "La face nord de l'Everest vue depuis le chemin du camp de base (Tibet)",
+  "auteur": "Luca Galuzzi (www.galuzzi.it)",
+  "licence": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg",
+  "largeur": 1600,
+  "hauteur": 1066
+ },
+ {
+  "fichier": "sous-marin-profondeur.jpg",
+  "titre": "Le robot sous-marin Deep Discoverer au-dessus du fond de l'océan (golfe du Mexique, 2017)",
+  "auteur": "NOAA Ocean Exploration & Research",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Deep_Discoverer_(51816198671).jpg",
+  "largeur": 1800,
+  "hauteur": 1012
+ },
+ {
+  "fichier": "stade-foot.jpg",
+  "titre": "Un stade de football pendant un match (Allianz Arena, Munich, 2012)",
+  "auteur": "TomHarmsen",
+  "licence": "CC BY-SA 3.0 — image recadrée",
+  "source": "https://commons.wikimedia.org/wiki/File:FC_Bayern_vs._1899_Hoffenheim_2012-10-06_at_Allianz_Arena_Munich.jpg",
+  "largeur": 1440,
+  "hauteur": 1138
+ },
+ {
+  "fichier": "vercingetorix.jpg",
+  "titre": "Statue de Vercingétorix par Aimé Millet à Alésia (Alise-Sainte-Reine)",
+  "auteur": "Myrabella",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Alise-Sainte-Reine_statue_Vercingetorix_par_Millet_large.jpg",
+  "largeur": 1600,
+  "hauteur": 1066
+ },
+ {
+  "fichier": "manuscrit-bakhshali.jpg",
+  "titre": "Feuillet du manuscrit de Bakhshali, ancien manuscrit mathématique indien sur écorce de bouleau",
+  "auteur": "Auteur inconnu (manuscrit ancien) ; reproduction : National Geographic",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Bakhshali_manuscript.jpg",
+  "largeur": 1220,
+  "hauteur": 698
+ },
+ {
+  "fichier": "ascenseur-niveaux.jpg",
+  "titre": "Boutons d'ascenseur avec les niveaux 0, −1 et −2 (Dublin, Irlande)",
+  "auteur": "Tony Webster",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Elevator_Negative_Floor_Numbers_in_Ireland_(16785350923).jpg",
+  "largeur": 1800,
+  "hauteur": 1260
+ }
+]
