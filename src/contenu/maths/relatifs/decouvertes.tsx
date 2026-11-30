@@ -2,9 +2,9 @@
 // Chacune prévient la mission quand l'élève est allé au bout (onFait).
 
 import { useState, type ReactElement } from 'react'
-import { alea, fmt, lire, melange, par, pile } from '../moteur/nombres'
-import { sons } from '../moteur/sons'
-import { DroiteGraduee, Photo } from './base'
+import { alea, fmt, lire, melange, par, pile } from '../../../moteur/nombres'
+import { sons } from '../../../moteur/sons'
+import { DroiteGraduee, Photo } from '../../../ui/base'
 
 type Props = { onFait: () => void }
 

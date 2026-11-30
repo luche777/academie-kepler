@@ -46,6 +46,7 @@ export function useMemoire(): Memoire {
       return () => abonnes.delete(f)
     },
     () => memoire,
+    () => memoire,
   )
 }
 

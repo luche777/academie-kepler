@@ -105,6 +105,23 @@ export function DroiteGraduee({ d, placer, reperes = [], survol = true }: { d: D
   )
 }
 
+// ───────────── Texte avec fractions ─────────────
+
+/** Affiche un texte en dessinant les fractions écrites « ‹3/4› » (voir frac() dans moteur/nombres) avec un trait horizontal. */
+export function Riche({ texte }: { texte: string }) {
+  if (!texte.includes('‹')) return <>{texte}</>
+  return (
+    <>
+      {texte.split(/(‹[^‹›]+›)/).map((m, i) => {
+        const f = /^‹([^/]+)\/([^/]+)›$/.exec(m)
+        return f ? <span key={i} className="frac"><span>{f[1]}</span><span>{f[2]}</span></span> : m
+      })}
+    </>
+  )
+}
+/** Le même texte sans dessin : « ‹3/4› » devient « 3/4 » (pour les listes et les tableaux de suivi). */
+export const plat = (t: string) => t.replace(/‹([^‹›]+)›/g, '$1')
+
 // ───────────── Petits éléments ─────────────
 
 export function Barre({ valeur, max, couleur = 'var(--cyan)' }: { valeur: number; max: number; couleur?: string }) {

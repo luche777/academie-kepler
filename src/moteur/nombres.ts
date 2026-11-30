@@ -17,13 +17,43 @@ export function lire(s: string): number | null {
     .trim()
     .replace(/[−–—]/g, '-')
     .replace(/,/g, '.')
-    .replace(/[\s()]/g, '')
+    .replace(/[\s\u00a0\u202f()]/g, '')
     .replace(/^\+/, '')
   if (!/^-?\d+(\.\d+)?$/.test(net)) return null
-  return r2(parseFloat(net))
+  return Math.round(parseFloat(net) * 1e6) / 1e6
 }
 
 export const egal = (a: number, b: number) => Math.abs(a - b) < 1e-9
+
+/** Arrondi à « d » décimales (par défaut 6 : efface les erreurs d'arrondi de l'ordinateur). */
+export const arrondi = (x: number, d = 6) => Math.round(x * 10 ** d) / 10 ** d
+
+/**
+ * Écrit un nombre à la française avec jusqu'à « d » décimales et des espaces entre les milliers :
+ * nb(12500) -> « 12 500 » ; nb(0.125, 3) -> « 0,125 » ; nb(-3.5) -> « −3,5 ».
+ */
+export function nb(x: number, d = 4): string {
+  const v = arrondi(x, d)
+  const [ent, dec] = Math.abs(v).toString().split('.')
+  const milliers = ent.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f')
+  return `${v < 0 ? '−' : ''}${milliers}${dec ? `,${dec}` : ''}`
+}
+
+export function pgcd(a: number, b: number): number {
+  a = Math.abs(a); b = Math.abs(b)
+  while (b) [a, b] = [b, a % b]
+  return a
+}
+export const ppcm = (a: number, b: number) => Math.abs(a * b) / pgcd(a, b)
+
+/** Une fraction écrite pour l'affichage : frac(3, 4) -> « ‹3/4› », que le logiciel dessine avec un trait horizontal. */
+export const frac = (n: number | string, d: number | string) => `‹${n}/${d}›`
+/** La fraction n/d rendue irréductible, sous forme [numérateur, dénominateur] (dénominateur positif). */
+export function irreductible(n: number, d: number): [number, number] {
+  const g = pgcd(n, d) || 1
+  const s = d < 0 ? -1 : 1
+  return [(s * n) / g, (s * d) / g]
+}
 
 export const alea = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1))
 export const choix = <T,>(xs: T[]): T => xs[Math.floor(Math.random() * xs.length)]

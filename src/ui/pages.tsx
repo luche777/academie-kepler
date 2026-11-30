@@ -51,8 +51,21 @@ function avancement(m: Memoire, objectifs: { id: string }[]) {
   return objectifs.filter((o) => etatDe(m, o.id).niveau >= 2).length
 }
 
+/** Date de la dernière activité de l'élève dans un chapitre (0 s'il n'y a jamais travaillé). */
+function activite(m: Memoire, chap: string): number {
+  const c = CHAPITRES_OUVERTS[chap]
+  return Math.max(m.diagnostics[chap]?.t ?? 0, ...c.missions.map((x) => (m.missions[x.id] ? m.missions[x.id].finieLe ?? 1 : 0)))
+}
+const chapitresCommences = (m: Memoire) => Object.keys(CHAPITRES_OUVERTS).filter((c) => activite(m, c) > 0)
+
+/** La mission à proposer : d'abord une mission commencée, puis la suite du chapitre travaillé le plus récemment. */
 function prochaineMission(m: Memoire) {
-  for (const [chap, c] of Object.entries(CHAPITRES_OUVERTS)) {
+  const ordre = Object.entries(CHAPITRES_OUVERTS).sort((a, b) => activite(m, b[0]) - activite(m, a[0]))
+  for (const [chap, c] of ordre) {
+    const enCours = c.missions.find((x) => m.missions[x.id] && !m.missions[x.id].finie)
+    if (enCours) return { chap, mission: enCours, enCours: true }
+  }
+  for (const [chap, c] of ordre) {
     const enCours = c.missions.find((x) => m.missions[x.id] && !m.missions[x.id].finie)
     const suivante = enCours ?? c.missions.find((x) => !m.missions[x.id]?.finie)
     if (suivante) return { chap, mission: suivante, enCours: !!enCours }
@@ -243,7 +256,8 @@ export function TestDeDepart({ id }: { id: string }) {
 
 /** Les questions de l'échauffement : automatismes, révisions arrivées à échéance, notions en cours. */
 function composerEchauffement(m: Memoire): Question[] {
-  const autos = Object.values(CHAPITRES_OUVERTS).flatMap((c) => c.automatismes)
+  const commences = chapitresCommences(m)
+  const autos = (commences.length ? commences : Object.keys(CHAPITRES_OUVERTS).slice(0, 2)).flatMap((c) => CHAPITRES_OUVERTS[c].automatismes)
   const dues = aReviser(m).filter((o) => peutQuestionner(o) && !autos.includes(o))
   const enCours = Object.entries(m.objectifs).filter(([o, e]) => e.niveau === 1 && peutQuestionner(o) && !autos.includes(o)).map(([o]) => o)
   const acquis = Object.entries(m.objectifs).filter(([o, e]) => e.niveau >= 2 && peutQuestionner(o) && !autos.includes(o)).map(([o]) => o)

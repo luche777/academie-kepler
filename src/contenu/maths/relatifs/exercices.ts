@@ -3,6 +3,7 @@
 
 import type { Generateur, Question, Verdict } from '../../../moteur/types'
 import { alea, choix, egal, fmt, lire, melange, par, pile, r2, relatif } from '../../../moteur/nombres'
+import { tirer } from '../../outils'
 
 const O = (n: number | string) => `nombres-relatifs.${n}`
 
@@ -129,8 +130,9 @@ const AFFIRMATIONS: { t: string; v: boolean; err: string; e: string; obj: number
   { t: '−12 est un nombre relatif.', v: true, err: 'vocabulaire', e: 'Les nombres négatifs comme −12 sont des nombres relatifs.', obj: 1 },
 ]
 
-const vocabulaire: Generateur = () => {
-  const a = choix(AFFIRMATIONS)
+const vocabulaire: Generateur = (_niveau, obj) => {
+  const liste = AFFIRMATIONS.filter((x) => O(x.obj) === obj)
+  const a = choix(liste.length ? liste : AFFIRMATIONS)
   return {
     gen: 'vocabulaire',
     obj: O(a.obj),
@@ -237,9 +239,10 @@ const comparer: Generateur = (niv) => {
   return {
     gen: 'comparer', obj: O(6), kind: 'qcm',
     consigne: 'Quel signe faut-il mettre entre les deux nombres ?',
-    calcul: `${fmt(a)}  …  ${fmt(b)}`,
+    calcul: `${fmt(a)} … ${fmt(b)}`,
     choix: ['<', '>'],
     attendu: `${fmt(a)} ${bonne} ${fmt(b)}`,
+    solution: bonne,
     verifier: qcm(bonne, deuxNegatifs ? 'ordre-negatifs' : 'ordre'),
     explication: `Sur la droite graduée, ${fmt(Math.min(a, b))} est à gauche de ${fmt(Math.max(a, b))}, donc ${fmt(Math.min(a, b))} < ${fmt(Math.max(a, b))}.${deuxNegatifs ? ' Entre deux nombres négatifs, le plus grand est le plus proche de zéro.' : ' Un nombre négatif est toujours plus petit qu\'un nombre positif.'}`,
     indice: 'Imagine les deux nombres sur la droite graduée : lequel est le plus à gauche ?',
@@ -262,6 +265,7 @@ const ranger: Generateur = (niv) => {
     consigne: `Range ces nombres dans l'ordre ${croissant ? 'croissant (du plus petit au plus grand)' : 'décroissant (du plus grand au plus petit)'}.`,
     nombres,
     attendu: tri.map(fmt).join(croissant ? ' < ' : ' > '),
+    solution: tri.join(';'),
     verifier: (rep) => {
       const r = rep.split(';').map(Number)
       if (r.length === tri.length && r.every((v, i) => egal(v, tri[i]))) return { ok: true }
@@ -523,13 +527,7 @@ export const PAR_OBJECTIF: Record<string, string[]> = {
 
 export const AUTOMATISMES = [O('a1'), O('a2')]
 
-/** Une question pour un objectif donné. Le générateur « vocabulaire » sert deux objectifs : on retire jusqu'à tomber sur le bon. */
-export function questionPour(obj: string, niveau: number, gen?: string): Question {
-  const nom = gen ?? choix(PAR_OBJECTIF[obj] ?? ['add2'])
-  let q = GENERATEURS[nom](niveau)
-  for (let i = 0; i < 12 && q.obj !== obj && PAR_OBJECTIF[obj]?.includes(nom) && nom === 'vocabulaire'; i++) q = GENERATEURS[nom](niveau)
-  return { ...q, obj: PAR_OBJECTIF[obj] ? obj : q.obj }
-}
+const questionPour = (obj: string, niveau: number, gen?: string): Question => tirer(GENERATEURS, PAR_OBJECTIF, obj, niveau, gen)
 
 /** Les dix questions du test de départ : une ou deux par grande idée du chapitre. */
 export function testDeDepart(): Question[] {
@@ -538,4 +536,23 @@ export function testDeDepart(): Question[] {
     questionPour(O(6), 2, 'ranger'), questionPour(O(7), 1), questionPour(O(7), 2), questionPour(O(9), 1),
     questionPour(O(11), 1), questionPour(O(13), 1),
   ]
+}
+
+/** Des noms courts, à hauteur d'élève. Le titre officiel reste affiché côté parent. */
+export const NOMS_COURTS: Record<string, string> = {
+  [O(1)]: 'Reconnaître un nombre relatif',
+  [O(2)]: 'Opposé et distance à zéro',
+  [O(3)]: 'Positif, négatif, strictement…',
+  [O(4)]: 'Les relatifs dans la vie réelle',
+  [O(5)]: 'Se repérer sur la droite graduée',
+  [O(6)]: 'Comparer et ranger',
+  [O(7)]: 'Additionner deux relatifs',
+  [O(8)]: 'Additionner plusieurs relatifs',
+  [O(9)]: 'Soustraire un relatif',
+  [O(10)]: 'Les parenthèses indispensables',
+  [O(11)]: 'Simplifier une écriture',
+  [O(12)]: 'Enchaîner additions et soustractions',
+  [O(13)]: 'Résoudre des problèmes',
+  [O('a1')]: 'Calcul mental : les décimaux',
+  [O('a2')]: 'Calcul mental : l\'addition à trou',
 }

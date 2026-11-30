@@ -25,3 +25,6 @@ dist-ssr
 
 # Supabase (fichiers temporaires de l'outil)
 supabase/.temp
+
+# Exemples de questions produits par le contrôleur
+outils/echantillons

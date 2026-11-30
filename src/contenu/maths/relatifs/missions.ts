@@ -5,46 +5,7 @@ import { fmt, par } from '../../../moteur/nombres'
 
 const O = (n: number) => `nombres-relatifs.${n}`
 
-export type Etape =
-  | { type: 'recit'; image: string; titre: string; texte: string[] }
-  | { type: 'decouverte'; widget: string; titre: string; consigne: string }
-  | { type: 'retenir'; id: string; titre: string; points: string[]; exemples: string[] }
-  | { type: 'entrainement'; titre: string; objectifs: string[] }
-  | {
-      type: 'conjecture'
-      enonce: string
-      vraie: boolean
-      /** Vrai si (a, b) est un contre-exemple. */
-      contre?: (a: number, b: number) => boolean
-      /** Ce que le logiciel répond à un essai (a, b) qui n'est pas un contre-exemple. */
-      essai: (a: number, b: number) => string
-      aideContre: string
-      conclusion: string
-    }
-  | { type: 'ecrit'; id: string; consigne: string; attendus: string[]; amorces: string[]; mots: string[] }
-  | { type: 'oral'; id: string; consigne: string; duree: number; grille: string[] }
-  | { type: 'papier'; id: string; fiche: string; titre: string; consigne: string }
-  | { type: 'carte'; id: string }
-
-export interface Mission {
-  id: string
-  numero: number
-  titre: string
-  accroche: string
-  image: string
-  objectifs: string[]
-  duree: number
-  etapes: Etape[]
-}
-
-export interface CarteSavant {
-  id: string
-  nom: string
-  epoque: string
-  image: string
-  legende: string
-  texte: string[]
-}
+import type { CarteSavant, Mission } from '../../../moteur/types'
 
 export const CARTES: Record<string, CarteSavant> = {
   brahmagupta: {

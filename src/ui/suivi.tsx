@@ -154,6 +154,8 @@ export function Parent() {
       {Object.keys(CHAPITRES_OUVERTS).map((id) => {
         const { chapitre } = chapitrePar(id)!
         const diag = m.diagnostics[id]
+        const commence = !!diag || chapitre.objectifs.some((o) => etatDe(m, o.id).essais > 0)
+        if (!commence) return <div key={id} className="panneau replie"><h3>{chapitre.titre}</h3><p className="discret">Pas encore commencé · {chapitre.objectifs.length} objectifs officiels.</p></div>
         return (
           <div key={id} className="panneau">
             <h3>{chapitre.titre}</h3>

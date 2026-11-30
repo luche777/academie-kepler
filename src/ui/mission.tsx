@@ -2,17 +2,16 @@
 
 import { useEffect, useRef, useState, type ReactElement } from 'react'
 import confetti from 'canvas-confetti'
-import { CARTES, missionPar, chapitreDeMission, nomCourt } from '../contenu'
-import type { Etape } from '../contenu/maths/relatifs/missions'
+import { CARTES, WIDGETS, missionPar, chapitreDeMission, nomCourt } from '../contenu'
 import { etatDe, gagnerXp, modifier, useMemoire } from '../moteur/memoire'
 import { lire } from '../moteur/nombres'
 import { compterMots, relire } from '../moteur/relecture'
 import { sauverAudio } from '../moteur/audio'
 import { sons } from '../moteur/sons'
-import type { Retour } from '../moteur/types'
-import { Pastille, Photo, aller, urlPhoto } from './base'
+import type { Etape, Retour } from '../moteur/types'
+import { Pastille, Photo, Riche, aller, urlPhoto } from './base'
+import { FigureVue } from './figures'
 import { Entrainement } from './questions'
-import { WIDGETS } from './decouvertes'
 
 type PropsEtape<T> = { e: T; mission: string; suivant: () => void }
 type De<K extends Etape['type']> = Extract<Etape, { type: K }>
@@ -25,7 +24,7 @@ function Recit({ e, suivant }: PropsEtape<De<'recit'>>) {
       <div className="recit-texte">
         <p className="transmission"><img src={urlPhoto('ia-hypatie')} alt="" /><span>Transmission de la commandante Hypatie</span></p>
         <h2>{e.titre}</h2>
-        {e.texte.map((t, i) => <p key={i}>{t.replace('{prenom}', prenom)}</p>)}
+        {e.texte.map((t, i) => <p key={i}><Riche texte={t.replace('{prenom}', prenom)} /></p>)}
         <button className="bouton" autoFocus onClick={suivant}>Continuer</button>
       </div>
     </div>
@@ -39,8 +38,8 @@ function Decouverte({ e, suivant }: PropsEtape<De<'decouverte'>>) {
     <div className="panneau">
       <p className="surtitre">Découverte</p>
       <h2>{e.titre}</h2>
-      <p className="consigne">{e.consigne}</p>
-      <Widget onFait={() => setFait(true)} />
+      <p className="consigne"><Riche texte={e.consigne} /></p>
+      {Widget ? <Widget onFait={() => setFait(true)} /> : <p className="indice">Cette manipulation n'est pas disponible. <button className="lien" onClick={() => setFait(true)}>Passer</button></p>}
       <div className="pied"><button className="bouton" disabled={!fait} onClick={suivant}>{fait ? 'Continuer' : 'Termine la manipulation pour continuer'}</button></div>
     </div>
   )
@@ -54,8 +53,9 @@ function Retenir({ e, suivant }: PropsEtape<De<'retenir'>>) {
       <p className="surtitre">À retenir · dans ton cahier de leçons</p>
       <div className="lecon">
         <h2>{e.titre}</h2>
-        <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        <div className="exemples">{e.exemples.map((x) => <span key={x}>{x}</span>)}</div>
+        <ul>{e.points.map((p) => <li key={p}><Riche texte={p} /></li>)}</ul>
+        {e.figure && <div className="lecon-figure"><FigureVue figure={e.figure} /></div>}
+        <div className="exemples">{e.exemples.map((x) => <span key={x}><Riche texte={x} /></span>)}</div>
       </div>
       <label className="case">
         <input type="checkbox" checked={coche} onChange={(ev) => setCoche(ev.target.checked)} />
@@ -97,7 +97,7 @@ function Conjecture({ e, suivant }: PropsEtape<De<'conjecture'>>) {
     <div className="panneau">
       <p className="surtitre">Laboratoire des conjectures</p>
       <h2>Vrai ou faux ? Prouve-le.</h2>
-      <blockquote className="conjecture">« {e.enonce} »</blockquote>
+      <blockquote className="conjecture">« <Riche texte={e.enonce} /> »</blockquote>
       <p className="discret">Une conjecture est une affirmation que l'on pense vraie, mais que l'on n'a pas encore prouvée. Pour montrer qu'elle est fausse, un seul contre-exemple suffit.</p>
       {!conclu && (
         <div className="choix deux">
