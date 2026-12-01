@@ -1,0 +1,272 @@
+[
+ {
+  "fichier": "galaxie.jpg",
+  "titre": "Les « Falaises cosmiques » de la nébuleuse de la Carène, vues par le télescope spatial James Webb",
+  "auteur": "NASA, ESA, CSA, STScI",
+  "licence": "Domaine public (NASA/ESA/CSA/STScI)",
+  "source": "https://images.nasa.gov/details/carina_nebula",
+  "largeur": 1600,
+  "hauteur": 926
+ },
+ {
+  "fichier": "mars-globe.jpg",
+  "titre": "La planète Mars vue en entier (mosaïque d'images des sondes Viking)",
+  "auteur": "NASA/JPL/USGS",
+  "licence": "Domaine public (NASA) — fond noir élargi",
+  "source": "https://images.nasa.gov/details/PIA00407",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "saturne.jpg",
+  "titre": "Saturne et ses anneaux, photographiés par la sonde Cassini",
+  "auteur": "NASA/JPL/Space Science Institute",
+  "licence": "Domaine public (NASA)",
+  "source": "https://images.nasa.gov/details/PIA06193",
+  "largeur": 1800,
+  "hauteur": 919
+ },
+ {
+  "fichier": "terre.jpg",
+  "titre": "La Terre vue de l'espace (« Blue Marble » 2012, satellite Suomi NPP)",
+  "auteur": "NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring",
+  "licence": "Domaine public (NASA) — fond noir élargi",
+  "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001386",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "jupiter.jpg",
+  "titre": "Jupiter et sa Grande Tache rouge, photographiée par le télescope spatial Hubble (2017)",
+  "auteur": "NASA, ESA, A. Simon (GSFC)",
+  "licence": "Domaine public (NASA/ESA) — fond noir élargi",
+  "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000103",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "iss.jpg",
+  "titre": "La Station spatiale internationale en orbite au-dessus de la Terre (2018)",
+  "auteur": "NASA/Roscosmos",
+  "licence": "Domaine public (NASA)",
+  "source": "https://images.nasa.gov/details/iss056e201248",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "mars-sol.jpg",
+  "titre": "Paysage du mont Sharp sur Mars, photographié par le rover Curiosity (couleurs ajustées)",
+  "auteur": "NASA/JPL-Caltech/MSSS",
+  "licence": "Domaine public (NASA)",
+  "source": "https://images.nasa.gov/details/PIA19912",
+  "largeur": 1800,
+  "hauteur": 890
+ },
+ {
+  "fichier": "europe-lune.jpg",
+  "titre": "Europe, lune glacée de Jupiter, vue par la sonde Galileo",
+  "auteur": "NASA/JPL-Caltech/SETI Institute",
+  "licence": "Domaine public (NASA)",
+  "source": "https://images.nasa.gov/details/PIA19048",
+  "largeur": 1800,
+  "hauteur": 1330
+ },
+ {
+  "fichier": "venus.jpg",
+  "titre": "La surface de Vénus reconstituée grâce au radar de la sonde Magellan",
+  "auteur": "NASA/JPL",
+  "licence": "Domaine public (NASA) — fond noir élargi",
+  "source": "https://images.nasa.gov/details/PIA00104",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "lune-terre.jpg",
+  "titre": "« Lever de Terre » au-dessus de la Lune, photographié depuis Apollo 8 (1968)",
+  "auteur": "NASA / William Anders (Apollo 8)",
+  "licence": "Domaine public (NASA) — image recadrée",
+  "source": "https://images.nasa.gov/details/as08-14-2383",
+  "largeur": 1800,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "thermometre-gel.jpg",
+  "titre": "Thermomètre extérieur couvert de givre, indiquant une température négative",
+  "auteur": "Jacek Halicki",
+  "licence": "CC BY-SA 4.0 — image recadrée",
+  "source": "https://commons.wikimedia.org/wiki/File:2015_Szron_na_termometrze.jpg",
+  "largeur": 1600,
+  "hauteur": 1066
+ },
+ {
+  "fichier": "mer-morte.jpg",
+  "titre": "Rivage de la mer Morte couvert d'une croûte de sel (Jordanie, 2023)",
+  "auteur": "MENA Water Review",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Salt_crust_on_the_Dead_Sea_shore,_Jordan,_2023.jpg",
+  "largeur": 1600,
+  "hauteur": 1200
+ },
+ {
+  "fichier": "everest.jpg",
+  "titre": "La face nord de l'Everest vue depuis le chemin du camp de base (Tibet)",
+  "auteur": "Luca Galuzzi (www.galuzzi.it)",
+  "licence": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg",
+  "largeur": 1600,
+  "hauteur": 1066
+ },
+ {
+  "fichier": "sous-marin-profondeur.jpg",
+  "titre": "Le robot sous-marin Deep Discoverer au-dessus du fond de l'océan (golfe du Mexique, 2017)",
+  "auteur": "NOAA Ocean Exploration & Research",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Deep_Discoverer_(51816198671).jpg",
+  "largeur": 1800,
+  "hauteur": 1012
+ },
+ {
+  "fichier": "stade-foot.jpg",
+  "titre": "Un stade de football pendant un match (Allianz Arena, Munich, 2012)",
+  "auteur": "TomHarmsen",
+  "licence": "CC BY-SA 3.0 — image recadrée",
+  "source": "https://commons.wikimedia.org/wiki/File:FC_Bayern_vs._1899_Hoffenheim_2012-10-06_at_Allianz_Arena_Munich.jpg",
+  "largeur": 1440,
+  "hauteur": 1138
+ },
+ {
+  "fichier": "vercingetorix.jpg",
+  "titre": "Statue de Vercingétorix par Aimé Millet à Alésia (Alise-Sainte-Reine)",
+  "auteur": "Myrabella",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Alise-Sainte-Reine_statue_Vercingetorix_par_Millet_large.jpg",
+  "largeur": 1600,
+  "hauteur": 1066
+ },
+ {
+  "fichier": "manuscrit-bakhshali.jpg",
+  "titre": "Feuillet du manuscrit de Bakhshali, ancien manuscrit mathématique indien sur écorce de bouleau",
+  "auteur": "Auteur inconnu (manuscrit ancien) ; reproduction : National Geographic",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Bakhshali_manuscript.jpg",
+  "largeur": 1220,
+  "hauteur": 698
+ },
+ {
+  "fichier": "ascenseur-niveaux.jpg",
+  "titre": "Boutons d'ascenseur avec les niveaux 0, −1 et −2 (Dublin, Irlande)",
+  "auteur": "Tony Webster",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Elevator_Negative_Floor_Numbers_in_Ireland_(16785350923).jpg",
+  "largeur": 1800,
+  "hauteur": 1260
+ },
+ {
+  "fichier": "angles-euclide.jpg",
+  "titre": "Fragment d'un papyrus des Éléments d'Euclide (papyrus d'Oxyrhynque 29), copié vers l'an 100",
+  "auteur": "Université de Pennsylvanie (OPenn), via Wikimedia Commons",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:P._Oxy._I_29.jpg",
+  "largeur": 1600,
+  "hauteur": 974
+ },
+ {
+  "fichier": "litteral-alkhwarizmi.jpg",
+  "titre": "Deux pages de l'Algèbre d'al-Khwarizmi, avec des figures géométriques (manuscrit Huntington 214 de la bibliothèque Bodléienne, Oxford)",
+  "auteur": "Muhammad ibn Musa al-Khwarizmi (copie manuscrite ancienne), Bodleian Library",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Bodleian_MS._Huntington_214_roll332_frame36.jpg",
+  "largeur": 1000,
+  "hauteur": 722
+ },
+ {
+  "fichier": "reperage-descartes.jpg",
+  "titre": "Portrait de René Descartes, d'après Frans Hals (vers 1649), musée du Louvre, recadré autour du visage",
+  "auteur": "D'après Frans Hals",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+  "largeur": 817,
+  "hauteur": 460
+ },
+ {
+  "fichier": "statistiques-nightingale.jpg",
+  "titre": "« Diagram of the causes of mortality in the army in the East » : diagramme en secteurs de Florence Nightingale (1858)",
+  "auteur": "Florence Nightingale",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg",
+  "largeur": 1600,
+  "hauteur": 875
+ },
+ {
+  "fichier": "probabilites-pascal.jpg",
+  "titre": "Portrait de Blaise Pascal (vers 1690), copie anonyme d'après François II Quesnel, château de Versailles, recadré autour du visage",
+  "auteur": "Anonyme, d'après François II Quesnel",
+  "licence": "Domaine public (PD-art-old-100-expired)",
+  "source": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles.JPG",
+  "largeur": 1600,
+  "hauteur": 899
+ },
+ {
+  "fichier": "fonctions-galilee.jpg",
+  "titre": "Portrait de Galilée par Justus Sustermans (1636), National Maritime Museum, Greenwich, recadré autour du visage",
+  "auteur": "Justus Sustermans",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei,_1636.jpg",
+  "largeur": 1600,
+  "hauteur": 900
+ },
+ {
+  "fichier": "transformations-noether.jpg",
+  "titre": "Photographie d'Emmy Noether, vers 1900 à 1910, recadrée autour du visage",
+  "auteur": "Photographe inconnu",
+  "licence": "Domaine public (PD-anon-70-EU ; photographie allemande de plus de 100 ans)",
+  "source": "https://commons.wikimedia.org/wiki/File:Noether.jpg",
+  "largeur": 1208,
+  "hauteur": 680
+ },
+ {
+  "fichier": "espace-archimede.jpg",
+  "titre": "« Archimède pensif », tableau de Domenico Fetti (vers 1620), Gemäldegalerie Alte Meister, Dresde, recadré autour du visage",
+  "auteur": "Domenico Fetti",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
+  "largeur": 1364,
+  "hauteur": 767
+ },
+ {
+  "fichier": "puissances-kepler.jpg",
+  "titre": "Portrait de Johannes Kepler (1620), offert à la bibliothèque de Strasbourg (reproduction photographique ancienne), recadré autour du visage",
+  "auteur": "Anonyme",
+  "licence": "Domaine public (PD-old-70-expired)",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Johannes_Kepler.jpg",
+  "largeur": 1258,
+  "hauteur": 708
+ },
+ {
+  "fichier": "rationnels-liber-abaci.jpg",
+  "titre": "Page du Liber abaci de Fibonacci (manuscrit Conv. Soppr. C.1.2616, fol. 124r, Bibliothèque nationale centrale de Florence) : dans la marge, la suite 1, 2, 3, 5, 8, 13…",
+  "auteur": "Leonardo Fibonacci (copie manuscrite ancienne)",
+  "licence": "Domaine public (PD-Art, PD-old-100)",
+  "source": "https://commons.wikimedia.org/wiki/File:Liber_abbaci_magliab_f124r.jpg",
+  "largeur": 560,
+  "hauteur": 315
+ },
+ {
+  "fichier": "eratosthene.jpg",
+  "titre": "« Ératosthène enseignant à Alexandrie », tableau de Bernardo Strozzi (1635), musée des Beaux-Arts de Montréal",
+  "auteur": "Bernardo Strozzi",
+  "licence": "Domaine public (PD-old-100-1923)",
+  "source": "https://commons.wikimedia.org/wiki/File:Eratosthenes_Teaching_in_Alexandria_(Bernardo_Strozzi,_Montreal).jpg",
+  "largeur": 1070,
+  "hauteur": 602
+ },
+ {
+  "fichier": "informatique-hamilton.jpg",
+  "titre": "Margaret Hamilton à côté des listings du logiciel de vol d'Apollo produit par son équipe du MIT (1969), photo restaurée, recadrée",
+  "auteur": "Draper Laboratory ; restauration Adam Cuerden",
+  "licence": "Domaine public (PD-US-no notice)",
+  "source": "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg",
+  "largeur": 1600,
+  "hauteur": 899
+ }
+]
