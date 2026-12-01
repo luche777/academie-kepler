@@ -11,8 +11,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'probabilites-pascal-fermat',
     nom: 'Blaise Pascal et Pierre de Fermat',
     epoque: 'France, 1654',
-    image: 'ia-probabilites-2',
-    legende: 'Des lettres, une plume, des dés : le calcul des probabilités est né d\'un échange de courrier.',
+    image: 'probabilites-pascal',
+    legende: 'Blaise Pascal, portrait anonyme (vers 1690) d\'après François II Quesnel, conservé au château de Versailles.',
     texte: [
       'En 1654, le chevalier de Méré, grand amateur de jeux, soumet un problème à Blaise Pascal : deux joueurs doivent interrompre une partie avant la fin. Comment partager la mise de façon juste ?',
       'Pascal, à Paris, écrit à Pierre de Fermat, magistrat à Toulouse et mathématicien à ses heures. Fermat propose de compter toutes les façons dont la partie pourrait se terminer, puis de regarder la part de celles qui font gagner chaque joueur.',

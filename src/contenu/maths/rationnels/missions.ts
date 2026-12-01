@@ -11,8 +11,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'rationnels-fibonacci',
     nom: 'Léonard de Pise, dit Fibonacci',
     epoque: 'Italie, vers 1170 – vers 1250',
-    image: 'manuscrit-bakhshali',
-    legende: 'Le manuscrit de Bakhshali (Inde ancienne) : les fractions y sont déjà écrites avec un nombre au-dessus de l\'autre, mais sans trait.',
+    image: 'rationnels-liber-abaci',
+    legende: 'Une page du Liber abaci de Fibonacci (copie manuscrite, Bibliothèque nationale centrale de Florence). Dans la marge, à droite : 1, 2, 3, 5, 8, 13…',
     texte: [
       'Adolescent, Léonard de Pise rejoint son père à Béjaïa, en Algérie, où celui-ci travaille pour les marchands de Pise. Il y apprend à calculer avec les chiffres venus d\'Inde, bien plus pratiques que les chiffres romains.',
       'En 1202, il écrit le Liber abaci, le « livre du calcul ». Il y note les fractions avec un trait horizontal entre le numérateur et le dénominateur, comme les mathématiciens arabes : c\'est l\'écriture que tu utilises aujourd\'hui.',

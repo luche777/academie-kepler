@@ -12,8 +12,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'espace-archimede',
     nom: 'Archimède',
     epoque: 'Syracuse (Sicile), vers 287 – 212 avant J.-C.',
-    image: 'ia-espace-2',
-    legende: 'Archimède et ses figures préférées : le cercle, la sphère et le cylindre (illustration).',
+    image: 'espace-archimede',
+    legende: '« Archimède pensif », tableau de Domenico Fetti (vers 1620), Gemäldegalerie Alte Meister, Dresde.',
     texte: [
       `Archimède vit à Syracuse, une cité grecque de Sicile, il y a plus de ${nb(2200)} ans. Il est à la fois mathématicien, physicien et ingénieur.`,
       'Il démontre comment calculer l\'aire d\'un disque. Puis, en dessinant des polygones à 96 côtés, il prouve que π est un peu plus grand que 3,140 et un peu plus petit que 3,143.',

@@ -10,8 +10,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'transformations-noether',
     nom: 'Emmy Noether',
     epoque: 'Allemagne puis États-Unis, 1882-1935',
-    image: 'galaxie',
-    legende: 'La nébuleuse de la Carène, vue par le télescope James Webb. Là-bas comme ici, les lois de la physique sont les mêmes : c\'est une symétrie de l\'Univers.',
+    image: 'transformations-noether',
+    legende: 'Emmy Noether photographiée vers 1900, en Allemagne (photographe inconnu).',
     texte: [
       'Emmy Noether naît en 1882 à Erlangen, en Allemagne. À cette époque, les femmes n\'ont presque pas accès à l\'université : elle doit d\'abord demander à chaque professeur la permission d\'assister à son cours.',
       'En 1918, elle publie un théorème devenu célèbre : chaque symétrie des lois de la nature cache une grandeur qui se conserve. Par exemple, les lois de la physique sont les mêmes hier, aujourd\'hui et demain : c\'est pour cela que l\'énergie se conserve.',

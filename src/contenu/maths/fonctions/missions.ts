@@ -11,8 +11,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'fonctions-galilee',
     nom: 'Galilée',
     epoque: 'Italie, 1564-1642',
-    image: 'europe-lune',
-    legende: 'Europe, l\'une des quatre lunes de Jupiter découvertes par Galilée en 1610.',
+    image: 'fonctions-galilee',
+    legende: 'Galilée peint par Justus Sustermans en 1636 (National Maritime Museum, Greenwich).',
     texte: [
       'En janvier 1610, le savant italien Galilée pointe sa lunette vers Jupiter. Il y découvre quatre lunes : Io, Europe, Ganymède et Callisto.',
       'Galilée étudie aussi le mouvement. Il fait rouler des billes sur une pente et mesure la distance parcourue en fonction du temps. Sa découverte : quand le temps double, la distance est multipliée par quatre.',

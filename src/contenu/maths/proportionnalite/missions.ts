@@ -11,8 +11,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'proportionnalite-eratosthene',
     nom: 'Ératosthène',
     epoque: 'Alexandrie (Égypte), vers 240 avant J.-C.',
-    image: 'terre',
-    legende: 'La Terre vue de l\'espace. Ératosthène en a calculé le tour sans jamais la voir d\'en haut.',
+    image: 'eratosthene',
+    legende: '« Ératosthène enseignant à Alexandrie », tableau de Bernardo Strozzi (1635), musée des Beaux-Arts de Montréal.',
     texte: [
       'Ératosthène dirige la grande bibliothèque d\'Alexandrie. Il sait qu\'à Syène, dans le sud de l\'Égypte, le Soleil éclaire le fond des puits un jour par an, à midi : ce jour-là, il est exactement à la verticale.',
       'Le même jour, à Alexandrie, les objets ont une ombre : les rayons du Soleil y sont inclinés d\'environ 7 degrés, soit un cinquantième de tour complet. Ératosthène raisonne par proportionnalité : le tour de la Terre vaut donc 50 fois la distance entre les deux villes.',

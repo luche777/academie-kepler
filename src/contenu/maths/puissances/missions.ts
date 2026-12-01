@@ -11,8 +11,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'puissances-kepler',
     nom: 'Johannes Kepler',
     epoque: 'Allemagne, 1571–1630',
-    image: 'jupiter',
-    legende: 'Jupiter : 5,2 fois plus loin du Soleil que la Terre, presque 12 ans pour en faire le tour.',
+    image: 'puissances-kepler',
+    legende: 'Johannes Kepler en 1620 : portrait peint pour la bibliothèque de Strasbourg (reproduction photographique ancienne).',
     texte: [
       'L\'astronome allemand Johannes Kepler a passé des années à étudier le mouvement de la planète Mars. En 1609, il annonce que les planètes tournent autour du Soleil en suivant des ovales, appelés ellipses.',
       'En 1618, il découvre une loi étonnante, faite d\'un carré et d\'un cube. On compte la distance d\'une planète au Soleil en « distances Terre-Soleil » et la durée de son tour en années : alors le cube de la distance est égal au carré de la durée.',

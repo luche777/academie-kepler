@@ -178,5 +178,95 @@
   "source": "https://commons.wikimedia.org/wiki/File:Bodleian_MS._Huntington_214_roll332_frame36.jpg",
   "largeur": 1000,
   "hauteur": 722
+ },
+ {
+  "fichier": "reperage-descartes.jpg",
+  "titre": "Portrait de René Descartes, d'après Frans Hals (vers 1649), musée du Louvre, recadré autour du visage",
+  "auteur": "D'après Frans Hals",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+  "largeur": 817,
+  "hauteur": 460
+ },
+ {
+  "fichier": "statistiques-nightingale.jpg",
+  "titre": "« Diagram of the causes of mortality in the army in the East » : diagramme en secteurs de Florence Nightingale (1858)",
+  "auteur": "Florence Nightingale",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg",
+  "largeur": 1600,
+  "hauteur": 875
+ },
+ {
+  "fichier": "probabilites-pascal.jpg",
+  "titre": "Portrait de Blaise Pascal (vers 1690), copie anonyme d'après François II Quesnel, château de Versailles, recadré autour du visage",
+  "auteur": "Anonyme, d'après François II Quesnel",
+  "licence": "Domaine public (PD-art-old-100-expired)",
+  "source": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles.JPG",
+  "largeur": 1600,
+  "hauteur": 899
+ },
+ {
+  "fichier": "fonctions-galilee.jpg",
+  "titre": "Portrait de Galilée par Justus Sustermans (1636), National Maritime Museum, Greenwich, recadré autour du visage",
+  "auteur": "Justus Sustermans",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei,_1636.jpg",
+  "largeur": 1600,
+  "hauteur": 900
+ },
+ {
+  "fichier": "transformations-noether.jpg",
+  "titre": "Photographie d'Emmy Noether, vers 1900 à 1910, recadrée autour du visage",
+  "auteur": "Photographe inconnu",
+  "licence": "Domaine public (PD-anon-70-EU ; photographie allemande de plus de 100 ans)",
+  "source": "https://commons.wikimedia.org/wiki/File:Noether.jpg",
+  "largeur": 1208,
+  "hauteur": 680
+ },
+ {
+  "fichier": "espace-archimede.jpg",
+  "titre": "« Archimède pensif », tableau de Domenico Fetti (vers 1620), Gemäldegalerie Alte Meister, Dresde, recadré autour du visage",
+  "auteur": "Domenico Fetti",
+  "licence": "Domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
+  "largeur": 1364,
+  "hauteur": 767
+ },
+ {
+  "fichier": "puissances-kepler.jpg",
+  "titre": "Portrait de Johannes Kepler (1620), offert à la bibliothèque de Strasbourg (reproduction photographique ancienne), recadré autour du visage",
+  "auteur": "Anonyme",
+  "licence": "Domaine public (PD-old-70-expired)",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Johannes_Kepler.jpg",
+  "largeur": 1258,
+  "hauteur": 708
+ },
+ {
+  "fichier": "rationnels-liber-abaci.jpg",
+  "titre": "Page du Liber abaci de Fibonacci (manuscrit Conv. Soppr. C.1.2616, fol. 124r, Bibliothèque nationale centrale de Florence) : dans la marge, la suite 1, 2, 3, 5, 8, 13…",
+  "auteur": "Leonardo Fibonacci (copie manuscrite ancienne)",
+  "licence": "Domaine public (PD-Art, PD-old-100)",
+  "source": "https://commons.wikimedia.org/wiki/File:Liber_abbaci_magliab_f124r.jpg",
+  "largeur": 560,
+  "hauteur": 315
+ },
+ {
+  "fichier": "eratosthene.jpg",
+  "titre": "« Ératosthène enseignant à Alexandrie », tableau de Bernardo Strozzi (1635), musée des Beaux-Arts de Montréal",
+  "auteur": "Bernardo Strozzi",
+  "licence": "Domaine public (PD-old-100-1923)",
+  "source": "https://commons.wikimedia.org/wiki/File:Eratosthenes_Teaching_in_Alexandria_(Bernardo_Strozzi,_Montreal).jpg",
+  "largeur": 1070,
+  "hauteur": 602
+ },
+ {
+  "fichier": "informatique-hamilton.jpg",
+  "titre": "Margaret Hamilton à côté des listings du logiciel de vol d'Apollo produit par son équipe du MIT (1969), photo restaurée, recadrée",
+  "auteur": "Draper Laboratory ; restauration Adam Cuerden",
+  "licence": "Domaine public (PD-US-no notice)",
+  "source": "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg",
+  "largeur": 1600,
+  "hauteur": 899
  }
 ]

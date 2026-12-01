@@ -12,8 +12,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'informatique-hamilton',
     nom: 'Margaret Hamilton',
     epoque: 'États-Unis, née en 1936',
-    image: 'lune-terre',
-    legende: 'La Terre vue depuis l\'orbite de la Lune par l\'équipage d\'Apollo 8, en 1968. À bord, l\'ordinateur exécutait le logiciel de vol mis au point au laboratoire du MIT où travaillait Margaret Hamilton.',
+    image: 'informatique-hamilton',
+    legende: 'Margaret Hamilton en 1969, à côté des listings du logiciel de vol d\'Apollo écrit par son équipe du MIT (photo Draper Laboratory).',
     texte: [
       'Dans les années 1960, la mathématicienne Margaret Hamilton dirige, au MIT, l\'équipe qui écrit le logiciel de vol des vaisseaux Apollo : les programmes de l\'ordinateur de bord.',
       'Le 20 juillet 1969, quelques minutes avant qu\'Apollo 11 se pose sur la Lune, l\'ordinateur est débordé et des alarmes se déclenchent. Mais le logiciel a été prévu pour ce cas : il laisse tomber les tâches secondaires et garde les plus importantes. L\'alunissage réussit.',

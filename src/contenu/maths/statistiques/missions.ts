@@ -11,10 +11,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'statistiques-nightingale',
     nom: 'Florence Nightingale',
     epoque: 'Royaume-Uni, 1820-1910',
-    // Image provisoire : dès que la photo du diagramme de 1858 sera ajoutée (public/images/reel/statistiques-nightingale.jpg),
-    // mettre image: 'statistiques-nightingale' et la légende « Son diagramme de 1858 : chaque secteur représente un mois de la guerre ; en bleu, les morts de maladies évitables. »
-    image: 'terre',
-    legende: 'La Terre vue de l\'espace. Les idées de Florence Nightingale sur l\'hygiène des hôpitaux ont fait le tour du monde.',
+    image: 'statistiques-nightingale',
+    legende: 'Son diagramme de 1858 : chaque secteur représente un mois de la guerre ; en bleu, les morts de maladies évitables.',
     texte: [
       'Florence Nightingale est une infirmière britannique. En 1854, pendant la guerre de Crimée, elle part soigner les soldats blessés. La nuit, elle fait le tour des malades une lampe à la main : on la surnomme « la dame à la lampe ».',
       'Elle compte, note et range ses données dans des tableaux. Elle découvre que la plupart des soldats ne meurent pas de leurs blessures, mais de maladies attrapées dans des hôpitaux sales et surpeuplés.',

@@ -37,8 +37,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'triangles-eratosthene',
     nom: 'Ératosthène',
     epoque: 'Cyrène puis Alexandrie, vers 276 – 194 av. J.-C.',
-    image: 'terre',
-    legende: 'La Terre vue de l\'espace. Ératosthène en a mesuré le tour sans quitter l\'Égypte.',
+    image: 'eratosthene',
+    legende: '« Ératosthène enseignant à Alexandrie », tableau de Bernardo Strozzi (1635), musée des Beaux-Arts de Montréal.',
     texte: [
       'Vers 240 avant J.-C., Ératosthène dirige la grande bibliothèque d\'Alexandrie, en Égypte. Il apprend qu\'à Syène, loin au sud, le Soleil éclaire le fond des puits un jour par an, à midi : ce jour-là, ses rayons y tombent à la verticale.',
       'Le même jour, à Alexandrie, un bâton planté bien droit fait une petite ombre : les rayons arrivent inclinés d\'environ 7°, un cinquantième de tour. Comme les rayons du Soleil sont parallèles, cet angle est aussi celui qui sépare les deux villes, vu du centre de la Terre : ce sont deux angles alternes-internes.',

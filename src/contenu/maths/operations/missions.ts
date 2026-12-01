@@ -11,8 +11,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'operations-eratosthene',
     nom: 'Ératosthène',
     epoque: 'Cyrène puis Alexandrie, vers 276 – vers 194 avant J.-C.',
-    image: 'terre',
-    legende: 'La Terre vue de l\'espace. Ératosthène a calculé son tour sans jamais la quitter.',
+    image: 'eratosthene',
+    legende: '« Ératosthène enseignant à Alexandrie », tableau de Bernardo Strozzi (1635), musée des Beaux-Arts de Montréal.',
     texte: [
       'Ératosthène est un savant grec. Il dirige la grande bibliothèque d\'Alexandrie, en Égypte, la plus célèbre de l\'Antiquité.',
       'Il invente un algorithme pour trouver les nombres premiers : on écrit les nombres entiers, puis on barre les multiples de 2, de 3, de 5… Les nombres qui restent sont premiers. On l\'appelle encore le crible d\'Ératosthène.',

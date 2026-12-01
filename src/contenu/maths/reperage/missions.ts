@@ -11,9 +11,8 @@ export const CARTES: Record<string, CarteSavant> = {
     id: 'reperage-descartes',
     nom: 'René Descartes',
     epoque: 'France, 1596 – 1650',
-    // Image provisoire : le portrait de Descartes (Wikimedia Commons, domaine public) n'est pas encore ajouté.
-    image: 'ia-reperage-2',
-    legende: 'L\'écran radar de la station : un repère du plan, comme celui que Descartes a imaginé.',
+    image: 'reperage-descartes',
+    legende: 'René Descartes, portrait d\'après Frans Hals (vers 1649), conservé au musée du Louvre.',
     texte: [
       'René Descartes est un philosophe et mathématicien français, né en 1596 en Touraine. En 1637, il publie « La Géométrie », un texte qui va changer les mathématiques.',
       'Son idée : repérer les points par des nombres. Une figure peut alors se décrire par des calculs, et un calcul peut se dessiner. Pierre de Fermat, un autre Français, a eu la même idée à la même époque.',
