@@ -34,6 +34,8 @@ export interface EtatObjectif {
 
 export interface Retour {
   source: 'ia' | 'local'
+  /** Relecture par IA seulement : faux si le texte contient une erreur mathématique. */
+  juste?: boolean
   points: string[]
   conseils: string[]
 }
@@ -60,7 +62,10 @@ export interface Oral {
 export interface Profil {
   prenom: string
   base: string
+  /** Sert aussi d'empreinte du profil : le serveur refuse qu'une mémoire d'un autre profil (autre date) écrase la sienne. */
   creeLe: number
+  /** Profil d'essai du parent : sa progression ne compte pas. */
+  essai?: boolean
 }
 
 export interface Memoire {

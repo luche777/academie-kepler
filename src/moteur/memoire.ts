@@ -26,9 +26,15 @@ const vide = (): Memoire => ({
   papier: {},
 })
 
-function charger(): Memoire {
+// Version en ligne : une mémoire par profil d'élève, chacune sous sa clé.
+// Le profil « principal » garde la clé d'origine, pour que les mémoires d'avant les profils restent lisibles.
+export const cleMemoire = (eleve: string) => (eleve === 'principal' ? CLE : `${CLE}:${eleve}`)
+const PREFIXE_ECARTE = 'academie-kepler-ecarte:'
+let cle = CLE
+
+function charger(c = cle): Memoire {
   try {
-    const brut = localStorage.getItem(CLE)
+    const brut = localStorage.getItem(c)
     if (brut) return { ...vide(), ...JSON.parse(brut) }
   } catch {
     /* mémoire illisible : on repart de zéro sans effacer l'ancienne clé */
@@ -52,6 +58,48 @@ export function useMemoire(): Memoire {
 
 export const lireMemoire = () => memoire
 
+/** Change de profil : la mémoire de ce profil est relue sur l'appareil, sans rien mélanger avec l'autre. */
+export function ouvrirMemoire(eleve: string) {
+  cle = cleMemoire(eleve)
+  memoire = charger()
+  abonnes.forEach((f) => f())
+}
+
+/** La mémoire d'un profil gardée sur cet appareil, sans l'ouvrir (null s'il n'y en a pas). */
+export function memoireLocale(eleve: string): Memoire | null {
+  try {
+    if (localStorage.getItem(cleMemoire(eleve)) === null) return null
+  } catch {
+    return null
+  }
+  return charger(cleMemoire(eleve))
+}
+
+/** Les profils dont une mémoire est gardée sur cet appareil : de quoi continuer quand le serveur ne répond pas. */
+export function profilsLocaux(): { eleve: string; prenom: string; base: string; essai: boolean; majLe: number }[] {
+  const liste = []
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const c = localStorage.key(i)
+      const eleve = c === CLE ? 'principal' : c?.startsWith(`${CLE}:`) ? c.slice(CLE.length + 1) : null
+      const p = eleve ? charger(c!).profil : null
+      if (eleve && p) liste.push({ eleve, prenom: p.prenom, base: p.base, essai: !!p.essai || eleve === 'essai', majLe: charger(c!).majLe ?? 0 })
+    }
+  } catch { /* stockage interdit : aucune mémoire locale */ }
+  return liste.sort((a, b) => b.majLe - a.majLe)
+}
+
+/**
+ * Garde de côté, sur l'appareil, une mémoire que le serveur a refusée (autre profil sous le même nom).
+ * Rien ne s'affiche : c'est une roue de secours, à récupérer à la main si un jour il le fallait.
+ */
+export function mettreDeCote(eleve: string, m: Memoire) {
+  if (!m.profil) return
+  try {
+    localStorage.setItem(`${PREFIXE_ECARTE}${eleve}:${Date.now()}`, JSON.stringify(m))
+  } catch { /* stockage plein : tant pis pour la copie de côté */ }
+}
+
 let apresModification: (() => void) | null = null
 /** La version en ligne s'abonne ici pour envoyer la mémoire au serveur après chaque action. */
 export function surModification(f: () => void) { apresModification = f }
@@ -63,7 +111,7 @@ export function modifier(f: (m: Memoire) => void, options: { sansEnvoi?: boolean
   if (!options.sansDate) copie.majLe = Date.now()
   memoire = copie
   try {
-    localStorage.setItem(CLE, JSON.stringify(memoire))
+    localStorage.setItem(cle, JSON.stringify(memoire))
   } catch {
     /* stockage plein ou interdit : la séance continue en mémoire vive */
   }
@@ -207,6 +255,18 @@ export function importer(json: string): boolean {
 
 export function toutEffacer() {
   modifier((m) => Object.assign(m, vide()))
+}
+
+/**
+ * Profil d'essai : on efface la progression mais on garde le même profil (même date de création),
+ * pour que le serveur accepte la mémoire remise à zéro à la place de l'ancienne.
+ */
+export function remettreAZero() {
+  modifier((m) => {
+    const p = m.profil
+    Object.assign(m, vide())
+    m.profil = p
+  })
 }
 
 export type { Mode }

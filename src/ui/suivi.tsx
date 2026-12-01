@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CARTES, CHAPITRES_OUVERTS, ERREURS, PROGRAMME, TOUTES_LES_MISSIONS, chapitrePar, missionPar, peutQuestionner, titreObjectif } from '../contenu'
-import { etatDe, exporter, grade, importer, serieDeJours, toutEffacer, useMemoire } from '../moteur/memoire'
+import { etatDe, exporter, grade, importer, remettreAZero, serieDeJours, toutEffacer, useMemoire } from '../moteur/memoire'
 import { JOUR, aujourdhui } from '../moteur/nombres'
 import { lireAudio } from '../moteur/audio'
 import type { Oral, Tentative } from '../moteur/types'
 import { NIVEAUX, Pastille, Photo, aller } from './base'
-import { EN_LIGNE, effacerEnLigne, sortir, useEnLigne } from '../moteur/enligne'
+import { EN_LIGNE, changerDeProfil, effacerEnLigne, envoyerMaintenant, restaurerEnLigne, sortir, useEnLigne } from '../moteur/enligne'
+import { dateLongue } from './acces'
 
 const date = (t: number) => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
 const dateHeure = (t: number) => new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
@@ -107,8 +108,10 @@ export function Carnet() {
 export function Parent() {
   const m = useMemoire()
   const fichier = useRef<HTMLInputElement>(null)
-  const suivi = useEnLigne().acces?.role === 'parent'
+  const ligne = useEnLigne()
+  const suivi = ligne.acces?.role === 'parent'
   const [message, setMessage] = useState('')
+  const nom = m.profil?.essai ? 'le profil d\'essai' : m.profil?.prenom ?? 'l\'élève'
   const jours7 = Array.from({ length: 7 }, (_, i) => aujourdhui(Date.now() - (6 - i) * JOUR))
   const minutes7 = jours7.reduce((s, j) => s + (m.jours[j]?.sec ?? 0), 0) / 60
   const actifs7 = jours7.filter((j) => m.jours[j]?.xp).length
@@ -129,6 +132,18 @@ export function Parent() {
     <div className="page parent">
       <h1>Espace parent</h1>
       <p className="discret">Tout ce que le logiciel a retenu du travail de {m.profil?.prenom ?? 'l\'élève'}. Les objectifs sont ceux du programme officiel de 5e (BO du 5 mars 2026).</p>
+      {EN_LIGNE && (
+        <div className="panneau sauvegarde-en-ligne">
+          <p><b>Profil suivi :</b> {m.profil?.essai ? 'profil d\'essai (sa progression ne compte pas)' : m.profil?.prenom} · <button className="lien" onClick={() => {
+            if (!suivi && ligne.sauvegarde !== 'a-jour' && !window.confirm('Les derniers changements de ce profil ne sont pas encore enregistrés en ligne. Ils restent sur cet ordinateur et partiront à la prochaine ouverture de ce profil. Changer de profil quand même ?')) return
+            changerDeProfil()
+          }}>Changer de profil</button></p>
+          <p><b>Dernière sauvegarde en ligne :</b> {ligne.majServeur ? dateLongue(ligne.majServeur) : 'aucune pour l\'instant'}
+            {!suivi && ligne.panne && <span className="etat-sauvegarde panne"> · Pas de connexion : les derniers changements attendent sur cet ordinateur.</span>}
+            {!suivi && !ligne.panne && (ligne.sauvegarde === 'attente' || ligne.sauvegarde === 'envoi') && <span className="discret"> · Des changements plus récents vont partir dans quelques secondes.</span>}
+          </p>
+        </div>
+      )}
 
       <div className="chiffres">
         <div><b>{Math.round(minutes7)} min</b><span>de travail sur 7 jours</span></div>
@@ -232,10 +247,21 @@ export function Parent() {
           {!suivi && <button className="bouton secondaire" onClick={() => fichier.current?.click()}>Restaurer une copie</button>}
           <input ref={fichier} type="file" accept="application/json" hidden onChange={async (e) => {
             const f = e.target.files?.[0]
-            if (f) setMessage(importer(await f.text()) ? 'Mémoire restaurée.' : 'Ce fichier n\'est pas une copie de la mémoire.')
+            if (f) {
+              if (EN_LIGNE && !window.confirm(`Cette copie va remplacer toute la progression de ${nom}, sur cet ordinateur et en ligne. Continuer ?`)) { e.target.value = ''; return }
+              const ok = importer(await f.text())
+              // Restauration voulue : le serveur doit accepter cette copie à la place de la sienne, même plus ancienne ou d'un autre profil.
+              if (ok) restaurerEnLigne()
+              setMessage(ok ? (EN_LIGNE ? 'Mémoire restaurée. Elle part maintenant en ligne.' : 'Mémoire restaurée.') : 'Ce fichier n\'est pas une copie de la mémoire.')
+            }
             e.target.value = ''
           }} />
-          {!suivi && <button className="lien danger" onClick={() => { if (window.confirm('Effacer toute la progression ? Cette action est définitive.')) { toutEffacer(); effacerEnLigne(); aller('') } }}>Tout effacer</button>}
+          {!suivi && <button className="lien danger" onClick={() => {
+            if (!window.confirm('Effacer toute la progression ? Cette action est définitive.')) return
+            // Profil d'essai : on le remet à zéro sans le supprimer, pour qu'il reste un profil d'essai.
+            if (m.profil?.essai) { remettreAZero(); envoyerMaintenant() } else { toutEffacer(); effacerEnLigne() }
+            aller('')
+          }}>Tout effacer</button>}
           {EN_LIGNE && <button className="lien" onClick={() => { if (window.confirm('Oublier le code d\'accès sur cet ordinateur ? Il sera redemandé à la prochaine ouverture. La progression reste enregistrée en ligne.')) sortir() }}>Oublier le code sur cet ordinateur</button>}
         </div>
         {message && <p className="indice">{message}</p>}

@@ -1,9 +1,15 @@
-// Version en ligne : l'écran du code d'accès, l'attente du serveur, et le bandeau de l'appareil de suivi.
+// Version en ligne : l'écran du code d'accès, le choix du profil, l'attente du serveur,
+// les bandeaux (suivi des parents, sauvegarde en panne) et le témoin de sauvegarde.
 
-import { useState } from 'react'
-import { actualiser, entrer, sortir, useEnLigne, type Role } from '../moteur/enligne'
-import { useMemoire } from '../moteur/memoire'
+import { useEffect, useState } from 'react'
+import { ESSAI, actualiser, changerDeProfil, choisirProfil, entrer, listerProfils, nouvelIdentifiant, reessayer, sortir, useEnLigne, type ProfilServeur, type Role } from '../moteur/enligne'
+import { profilsLocaux, useMemoire } from '../moteur/memoire'
 import { urlPhoto } from './base'
+import { Accueil } from './pages'
+
+/** Date lisible : « jeudi 3 décembre à 14:05 ». */
+export const dateLongue = (t: number | string) =>
+  new Date(t).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
 
 const fond = { backgroundImage: `linear-gradient(rgba(7,11,26,.15), rgba(7,11,26,.6)), url(${urlPhoto('ia-academie')})` }
 
@@ -54,6 +60,111 @@ export function Attente() {
   )
 }
 
+/** Un profil dans la liste : avatar, prénom, dernière séance. */
+function LigneProfil({ p, onChoisir }: { p: { prenom: string; base: string | null; quand: string | number | null }; onChoisir: () => void }) {
+  return (
+    <button type="button" className="ligne-profil" onClick={onChoisir}>
+      <img src={urlPhoto(p.base || 'mars-globe')} alt="" />
+      <b>{p.prenom}</b>
+      {p.quand ? <span>Dernière séance : {dateLongue(p.quand)}</span> : null}
+    </button>
+  )
+}
+
+/**
+ * Après le code : l'élève dit qui il est (ou crée son profil, ou ouvre le profil d'essai),
+ * le parent choisit le profil à suivre. Sans serveur, on ne propose que les profils déjà gardés sur cet ordinateur.
+ */
+export function ChoixProfil() {
+  const { acces } = useEnLigne()
+  const eleve = acces?.role === 'eleve'
+  const [liste, setListe] = useState<ProfilServeur[] | 'chargement' | 'echec'>('chargement')
+  const [creation, setCreation] = useState(false)
+  const lister = () => listerProfils().then((l) => setListe(l ?? 'echec'))
+  const charger = () => { setListe('chargement'); void lister() }
+  useEffect(() => { void lister() }, [])
+
+  if (creation && Array.isArray(liste)) {
+    const pris = liste.filter((p) => !p.essai).map((p) => p.prenom.trim().toLowerCase())
+    return (
+      <Accueil
+        creer={(profil) => choisirProfil(nouvelIdentifiant(profil.prenom), profil)}
+        retour={() => setCreation(false)}
+        avertir={(prenom) => pris.includes(prenom.trim().toLowerCase()) ? `Un profil « ${prenom.trim()} » existe déjà. Si c'est toi, reviens en arrière et choisis-le : ta progression y est enregistrée.` : null}
+      />
+    )
+  }
+
+  const vrais = Array.isArray(liste) ? liste.filter((p) => !p.essai) : []
+  const essai = Array.isArray(liste) ? liste.find((p) => p.essai) : undefined
+  const locaux = liste === 'echec' ? profilsLocaux() : []
+  return (
+    <div className="accueil" style={fond}>
+      <div className="accueil-carte">
+        <p className="surtitre">{eleve ? 'Académie Kepler' : 'Suivi des parents'}</p>
+        <h1>{eleve ? 'Qui es-tu ?' : 'Quel profil suivre ?'}</h1>
+        {liste === 'chargement' && <p>Recherche des profils…</p>}
+
+        {liste === 'echec' && (
+          <>
+            <p className="indice">{eleve ? 'Le serveur ne répond pas. Vérifie la connexion à Internet, puis réessaie.' : 'Le serveur ne répond pas. Vérifiez la connexion à Internet, puis réessayez.'}</p>
+            {locaux.length > 0 && (
+              <>
+                <p className="champ-titre">{eleve ? 'Gardés sur cet ordinateur' : 'Copies gardées sur cet ordinateur (peut-être pas à jour)'}</p>
+                <div className="liste-profils">
+                  {locaux.map((p) => <LigneProfil key={p.eleve} p={{ prenom: p.essai ? 'Profil d\'essai' : p.prenom, base: p.base, quand: p.majLe || null }} onChoisir={() => choisirProfil(p.eleve)} />)}
+                </div>
+              </>
+            )}
+            <button className="bouton grand" onClick={charger}>Réessayer</button>
+          </>
+        )}
+
+        {Array.isArray(liste) && (
+          <>
+            {vrais.length > 0 ? (
+              <div className="liste-profils">
+                {vrais.map((p) => <LigneProfil key={p.eleve} p={{ prenom: p.prenom, base: p.base, quand: p.maj }} onChoisir={() => choisirProfil(p.eleve)} />)}
+              </div>
+            ) : (
+              <p>{eleve ? 'Personne n\'est encore inscrit. Crée ton profil pour commencer.' : 'Aucun profil pour l\'instant. L\'élève doit d\'abord ouvrir l\'Académie sur son ordinateur.'}</p>
+            )}
+            {eleve && <button className={`bouton ${vrais.length ? 'secondaire' : ''} grand`} onClick={() => setCreation(true)}>Créer un nouveau profil</button>}
+            {eleve && (
+              <p className="discret essai-lien">Parent qui veut essayer sans toucher à la progression de l'élève ? <button className="lien" onClick={() => choisirProfil(ESSAI)}>Ouvrir le profil d'essai</button></p>
+            )}
+            {!eleve && essai && (
+              <>
+                <p className="champ-titre">Profil d'essai</p>
+                <div className="liste-profils">
+                  <LigneProfil p={{ prenom: 'Profil d\'essai', base: essai.base, quand: essai.maj }} onChoisir={() => choisirProfil(essai.eleve)} />
+                </div>
+              </>
+            )}
+          </>
+        )}
+        <div className="pied"><button className="lien" onClick={sortir}>Changer de code ou de rôle</button></div>
+      </div>
+    </div>
+  )
+}
+
+/** Élève, serveur injoignable, et rien sur cet ordinateur : surtout ne pas proposer de recréer un profil vide. */
+export function ConnexionNecessaire() {
+  const [essai, setEssai] = useState(false)
+  return (
+    <div className="accueil" style={fond}>
+      <div className="accueil-carte">
+        <p className="surtitre">Académie Kepler</p>
+        <h2>Connexion nécessaire pour retrouver ta progression</h2>
+        <p>Ta progression est enregistrée en ligne, et cet ordinateur n'en a pas de copie. Vérifie la connexion à Internet, puis réessaie.</p>
+        <button className="bouton grand" disabled={essai} onClick={async () => { setEssai(true); await actualiser(); setEssai(false) }}>{essai ? 'Connexion…' : 'Réessayer'}</button>
+        <div className="pied"><button className="lien" onClick={changerDeProfil}>Changer de profil</button></div>
+      </div>
+    </div>
+  )
+}
+
 /** Appareil de suivi, alors que l'élève n'a pas encore commencé (ou que le serveur ne répond pas). */
 export function SuiviVide() {
   const { erreur } = useEnLigne()
@@ -62,9 +173,10 @@ export function SuiviVide() {
       <div className="accueil-carte">
         <p className="surtitre">Suivi des parents</p>
         <h2>{erreur ? 'Serveur injoignable' : 'Rien à suivre pour l\'instant'}</h2>
-        <p>{erreur ?? 'L\'élève n\'a pas encore ouvert l\'Académie sur son ordinateur. Revenez après sa première séance.'}</p>
+        <p>{erreur ?? 'Ce profil n\'a pas encore de progression. Revenez après la première séance.'}</p>
         <div className="pied">
           <button className="bouton" onClick={() => void actualiser()}>Actualiser</button>
+          <button className="lien" onClick={changerDeProfil}>Changer de profil</button>
           <button className="lien" onClick={sortir}>Changer de code ou de rôle</button>
         </div>
       </div>
@@ -74,12 +186,25 @@ export function SuiviVide() {
 
 export function BandeauSuivi() {
   const m = useMemoire()
-  const { erreur } = useEnLigne()
-  const quand = m.majLe ? new Date(m.majLe).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : null
+  const { erreur, majServeur } = useEnLigne()
+  const quand = majServeur ? dateLongue(majServeur) : null
+  const nom = m.profil?.essai ? 'du profil d\'essai' : `de ${m.profil?.prenom}`
   return (
     <div className="bandeau-suivi">
-      <span><b>Suivi des parents.</b> {erreur ?? <>Vous voyez la progression de {m.profil?.prenom}{quand ? <>, enregistrée {quand}</> : null}. Rien de ce que vous faites ici ne la modifie.</>}</span>
+      <span><b>Suivi des parents.</b> {erreur ?? <>Vous voyez la progression {nom}{quand ? <>, enregistrée en ligne {quand}</> : null}. Rien de ce que vous faites ici ne la modifie.</>}</span>
       <button className="bouton secondaire" onClick={() => void actualiser()}>Actualiser</button>
+      <button className="lien" onClick={changerDeProfil}>Changer de profil</button>
+    </div>
+  )
+}
+
+/** Élève : le dernier envoi a échoué. Bien visible, parce que tant que ça dure, rien de nouveau ne peut commencer. */
+export function BandeauHorsLigne() {
+  const { sauvegarde } = useEnLigne()
+  return (
+    <div className="bandeau-hors-ligne" role="alert">
+      <span><b>Ta progression n'est plus enregistrée en ligne.</b> Elle est gardée sur cet ordinateur et partira dès le retour de la connexion. Tu peux finir ce que tu as commencé, mais pas commencer autre chose.</span>
+      <button className="bouton secondaire" disabled={sauvegarde === 'envoi'} onClick={reessayer}>{sauvegarde === 'envoi' ? 'Envoi…' : 'Réessayer'}</button>
     </div>
   )
 }

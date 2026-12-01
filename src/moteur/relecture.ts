@@ -40,7 +40,7 @@ function relectureLocale(texte: string, mots: string[]): Retour {
 export async function relire(texte: string, consigne: string, attendus: string[], mots: string[]): Promise<Retour> {
   if (EN_LIGNE) {
     const r = await appeler('relire', { texte, consigne, attendus }, undefined, 40000)
-    if (r?.statut === 200 && Array.isArray(r.json.points) && Array.isArray(r.json.conseils)) return { source: 'ia', points: r.json.points.slice(0, 3), conseils: r.json.conseils.slice(0, 3) }
+    if (r?.statut === 200 && Array.isArray(r.json.points) && Array.isArray(r.json.conseils)) return { source: 'ia', juste: r.json.juste !== false, points: r.json.points.slice(0, 3), conseils: r.json.conseils.slice(0, 3) }
     return relectureLocale(texte, mots)
   }
   try {
@@ -55,7 +55,7 @@ export async function relire(texte: string, consigne: string, attendus: string[]
     clearTimeout(minuteur)
     if (r.ok) {
       const j = await r.json()
-      if (Array.isArray(j.points) && Array.isArray(j.conseils)) return { source: 'ia', points: j.points.slice(0, 3), conseils: j.conseils.slice(0, 3) }
+      if (Array.isArray(j.points) && Array.isArray(j.conseils)) return { source: 'ia', juste: j.juste !== false, points: j.points.slice(0, 3), conseils: j.conseils.slice(0, 3) }
     }
   } catch {
     /* pas d'IA disponible : relecture simple */

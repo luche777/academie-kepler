@@ -5,7 +5,8 @@ import { CHAPITRES_OUVERTS, MONDES, PROGRAMME, chapitrePar, nomCourt, peutQuesti
 import { aReviser, enregistrer, etatDe, gagnerXp, modifier, serieDeJours, useMemoire } from '../moteur/memoire'
 import { aujourdhui, melange } from '../moteur/nombres'
 import { sons } from '../moteur/sons'
-import type { Memoire, Question } from '../moteur/types'
+import type { Memoire, Profil, Question } from '../moteur/types'
+import { envoyerMaintenant, reessayer, useDepartPermis, useSansSauvegarde } from '../moteur/enligne'
 import { Barre, NIVEAUX, Pastille, Photo, aller, urlPhoto } from './base'
 import { Entrainement, QuestionVue } from './questions'
 
@@ -17,17 +18,31 @@ const BASES = [
   { id: 'europe-lune', nom: 'Europe' },
 ]
 
-export function Accueil() {
+/**
+ * Création du profil : prénom et base de départ.
+ * « creer » : ce qu'on fait du profil (version en ligne : un nouveau profil sur le serveur) ; sans lui, il est écrit dans la mémoire ouverte.
+ * « avertir » : un message d'alerte selon le prénom tapé (un profil du même nom existe déjà).
+ */
+export function Accueil({ creer, retour, avertir }: { creer?: (p: Profil) => void; retour?: () => void; avertir?: (prenom: string) => string | null } = {}) {
   const [prenom, setPrenom] = useState('')
   const [base, setBase] = useState('mars-globe')
   const pret = prenom.trim().length >= 2
+  const alerte = pret ? avertir?.(prenom) : null
   return (
     <div className="accueil" style={{ backgroundImage: `linear-gradient(rgba(7,11,26,.15), rgba(7,11,26,.6)), url(${urlPhoto('ia-academie')})` }}>
       <div className="accueil-carte">
         <p className="surtitre">Mathématiques · classe de 5e</p>
         <h1>Académie Kepler</h1>
         <p>Deviens éclaireur du Système solaire. Chaque mission t'apprend une partie du programme de maths, et le logiciel se souvient de tout ce que tu sais faire.</p>
-        <form onSubmit={(e) => { e.preventDefault(); if (pret) { modifier((m) => { m.profil = { prenom: prenom.trim(), base, creeLe: Date.now() } }); sons.victoire(); aller('carte') } }}>
+        <form onSubmit={(e) => {
+          e.preventDefault()
+          if (!pret) return
+          const profil: Profil = { prenom: prenom.trim(), base, creeLe: Date.now() }
+          if (creer) creer(profil)
+          else modifier((m) => { m.profil = profil })
+          sons.victoire()
+          aller('carte')
+        }}>
           <label className="champ">Ton prénom
             <input value={prenom} onChange={(e) => setPrenom(e.target.value)} autoFocus maxLength={20} />
           </label>
@@ -39,10 +54,27 @@ export function Accueil() {
               </button>
             ))}
           </div>
+          {alerte && <p className="indice">{alerte}</p>}
           <button className="bouton grand" disabled={!pret}>Entrer à l'Académie</button>
         </form>
+        {retour && <div className="pied"><button className="lien" onClick={retour}>← Revenir à la liste des profils</button></div>}
       </div>
     </div>
+  )
+}
+
+/** À la place d'une activité qu'on ouvre alors que la sauvegarde en ligne est en panne. */
+export function DepartBloque({ quoi }: { quoi: string }) {
+  return (
+    <div className="page"><div className="panneau centre">
+      <p className="surtitre">Connexion perdue</p>
+      <h2>Attends le retour de la connexion pour commencer {quoi}</h2>
+      <p>Ta progression n'est plus enregistrée en ligne. Elle est bien gardée sur cet ordinateur, mais il vaut mieux ne pas avancer davantage sans sauvegarde.</p>
+      <div className="pied" style={{ justifyContent: 'center' }}>
+        <button className="bouton" onClick={reessayer}>Réessayer</button>
+        <button className="bouton secondaire" onClick={() => aller('carte')}>Retour à la carte</button>
+      </div>
+    </div></div>
   )
 }
 
@@ -79,6 +111,7 @@ export function Carte() {
   const suite = prochaineMission(m)
   const dues = aReviser(m).filter(peutQuestionner).length
   const [ouvert, setOuvert] = useState<string | null>('nombres-et-calculs')
+  const bloque = useSansSauvegarde()
   return (
     <div className="page">
       <section className="jour">
@@ -86,13 +119,14 @@ export function Carte() {
           <p className="surtitre">Ta séance du jour</p>
           <h1>Bonjour {m.profil?.prenom}</h1>
         </div>
+        {bloque && <p className="indice">Pas de connexion : ta progression n'est plus enregistrée en ligne. Pour ne rien perdre, tu ne peux pas commencer de mission, d'échauffement ni de test tant que la connexion n'est pas revenue. Clique sur « Réessayer » en haut de la page.</p>}
         <div className="jour-etapes">
-          <button className={`jour-etape ${jour?.echauffement ? 'faite' : ''}`} onClick={() => aller('echauffement')}>
+          <button className={`jour-etape ${jour?.echauffement ? 'faite' : ''}`} disabled={bloque} onClick={() => aller('echauffement')}>
             <b>1 · Échauffement</b>
             <span>{jour?.echauffement ? 'Fait aujourd\'hui' : `5 minutes${dues ? ` · ${dues} notion${dues > 1 ? 's' : ''} à réviser` : ''}`}</span>
           </button>
           {suite ? (
-            <button className="jour-etape" onClick={() => aller(m.diagnostics[suite.chap] || suite.enCours ? `mission/${suite.mission.id}` : `chapitre/${suite.chap}`)}>
+            <button className="jour-etape" disabled={bloque} onClick={() => aller(m.diagnostics[suite.chap] || suite.enCours ? `mission/${suite.mission.id}` : `chapitre/${suite.chap}`)}>
               <b>2 · {suite.enCours ? 'Reprendre' : 'Mission'} : {suite.mission.titre}</b>
               <span>Environ {suite.mission.duree} minutes</span>
             </button>
@@ -210,15 +244,21 @@ export function TestDeDepart({ id }: { id: string }) {
   const [i, setI] = useState(-1)
   const justes = useRef(0)
   const debut = useRef(Date.now())
+  const bloque = useSansSauvegarde()
   if (!ouvert) return <div className="page"><div className="panneau">Pas de test pour ce chapitre.</div></div>
 
   function suite(ok: boolean) {
     if (ok) justes.current++
     debut.current = Date.now()
-    if (i + 1 >= questions.length) modifier((m) => { m.diagnostics[id] = { t: Date.now(), score: justes.current, total: questions.length }; gagnerXp(m, 30) })
+    if (i + 1 >= questions.length) {
+      modifier((m) => { m.diagnostics[id] = { t: Date.now(), score: justes.current, total: questions.length }; gagnerXp(m, 30) })
+      envoyerMaintenant()
+    }
     setI(i + 1)
   }
 
+  // Le test n'a pas commencé et la sauvegarde est en panne : on attend la connexion.
+  if (i === -1 && bloque) return <DepartBloque quoi="le test de départ" />
   if (i === -1)
     return (
       <div className="page"><div className="panneau centre">
@@ -272,7 +312,9 @@ export function Echauffement() {
   const questions = useMemo(() => composerEchauffement(m), [])
   const [i, setI] = useState(0)
   const justes = useRef(0)
+  const permis = useDepartPermis()
   const serie = serieDeJours(m)
+  if (!permis) return <DepartBloque quoi="l'échauffement" />
   if (i >= questions.length)
     return (
       <div className="page"><div className="panneau centre">
@@ -291,7 +333,7 @@ export function Echauffement() {
       <p className="discret">{nomCourt(questions[i].obj)}</p>
       <QuestionVue key={i} q={questions[i]} mode="echauffement" onFini={(ok) => {
         if (ok) justes.current++
-        if (i + 1 >= questions.length) { modifier((mem) => { const j = aujourdhui(); mem.jours[j] ??= { sec: 0, xp: 0 }; if (!mem.jours[j].echauffement) { mem.jours[j].echauffement = true; gagnerXp(mem, 15) } }); sons.victoire() }
+        if (i + 1 >= questions.length) { modifier((mem) => { const j = aujourdhui(); mem.jours[j] ??= { sec: 0, xp: 0 }; if (!mem.jours[j].echauffement) { mem.jours[j].echauffement = true; gagnerXp(mem, 15) } }); envoyerMaintenant(); sons.victoire() }
         setI(i + 1)
       }} />
     </div></div>

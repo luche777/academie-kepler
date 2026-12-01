@@ -12,6 +12,8 @@ import type { Etape, Retour } from '../moteur/types'
 import { Pastille, Photo, Riche, aller, urlPhoto } from './base'
 import { FigureVue } from './figures'
 import { Entrainement } from './questions'
+import { EN_LIGNE, envoyerMaintenant, reessayer, useDepartPermis, useEnLigne } from '../moteur/enligne'
+import { DepartBloque } from './pages'
 
 type PropsEtape<T> = { e: T; mission: string; suivant: () => void }
 type De<K extends Etape['type']> = Extract<Etape, { type: K }>
@@ -174,7 +176,7 @@ function Ecrit({ e, mission, suivant }: PropsEtape<De<'ecrit'>>) {
       </div>
       {retour && (
         <div className="retour relecture">
-          <p className="retour-titre">{retour.source === 'ia' ? 'Relecture' : 'Relecture rapide (forme du texte)'}</p>
+          <p className="retour-titre">{retour.source === 'ia' ? (retour.juste === false ? 'Relecture : une erreur à corriger' : 'Relecture : rien de faux dans ton texte') : 'Relecture rapide (forme du texte)'}</p>
           {retour.points.map((p) => <p key={p} className="plus-point">{p}</p>)}
           {retour.conseils.map((c) => <p key={c} className="conseil">{c}</p>)}
           {retour.source === 'local' && <p className="discret">Fais lire ton texte à un adulte pour vérifier que ton explication est juste.</p>}
@@ -350,7 +352,10 @@ export function MissionVue({ id }: { id: string }) {
     return e && !e.finie ? Math.min(e.etape, (mission?.etapes.length ?? 1) - 1) : 0
   })
   const [bilan, setBilan] = useState(false)
+  const permis = useDepartPermis()
+  const { sauvegarde } = useEnLigne()
   if (!mission) return <div className="panneau">Mission introuvable.</div>
+  if (!permis) return <DepartBloque quoi="une mission" />
   const chapitre = chapitreDeMission(id)
 
   function suivant() {
@@ -363,6 +368,7 @@ export function MissionVue({ id }: { id: string }) {
         if (!mem.missions[id]?.finie) gagnerXp(mem, 50)
         mem.missions[id] = { etape: 0, finie: true, finieLe: mem.missions[id]?.finieLe ?? Date.now() }
       })
+      envoyerMaintenant()
       sons.victoire()
       confetti({ particleCount: 140, spread: 80, origin: { y: 0.3 } })
       setBilan(true)
@@ -382,6 +388,11 @@ export function MissionVue({ id }: { id: string }) {
             ))}
           </div>
           <p className="discret">Les objectifs acquis reviendront à l'échauffement dans quelques jours : c'est en les retrouvant après un délai que ta mémoire les garde pour de bon.</p>
+          {EN_LIGNE && (
+            sauvegarde === 'a-jour' ? <p className="etat-sauvegarde ok">Ta progression est enregistrée en ligne.</p>
+            : sauvegarde === 'hors-ligne' ? <p className="etat-sauvegarde panne">Ta progression n'est pas encore enregistrée en ligne : pas de connexion. Elle est gardée sur cet ordinateur et partira dès le retour de la connexion. <button className="lien" onClick={reessayer}>Réessayer</button></p>
+            : <p className="etat-sauvegarde">Enregistrement de ta progression en ligne…</p>
+          )}
           <button className="bouton" onClick={() => aller(`chapitre/${chapitre}`)}>Retour au chapitre</button>
         </div>
       </div>
