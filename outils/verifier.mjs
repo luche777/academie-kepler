@@ -20,7 +20,7 @@ const dossiers = args.includes('--tous')
   : args.filter((a) => !a.startsWith('--'))
 if (dossiers.length === 0) { console.error('Usage : node outils/verifier.mjs <dossier> | --tous'); process.exit(2) }
 
-const serveur = await createServer({ root: RACINE, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, include: [] } })
+const serveur = await createServer({ root: RACINE, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error', cacheDir: 'node_modules/.vite-controle', optimizeDeps: { noDiscovery: true, include: [] } })
 const charger = (chemin) => serveur.ssrLoadModule(chemin)
 const { tirer, ERREURS_COMMUNES } = await charger('/src/contenu/outils.ts')
 const { lire } = await charger('/src/moteur/nombres.ts')

@@ -1,0 +1,46 @@
+/* Chapitre « Opérations » : styles des manipulations de découverte. Toutes les classes commencent par « operations- ». */
+
+.operations-calcul { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 2rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin: 16px 0; }
+.operations-nombre { font: inherit; padding: 8px 18px; border-radius: 14px; background: #1c2a5e; border: 2px solid #3d55ad; transition: all 0.25s; }
+.operations-nombre:hover:not(:disabled) { border-color: var(--cyan); }
+.operations-nombre.rond { background: #123c52; border-color: var(--vert); color: #c9ffe0; }
+.operations-centre { text-align: center; }
+.operations-cyan { color: var(--cyan); }
+.operations-orange { color: var(--orange); }
+
+.operations-ligne { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin: 14px 0; font-weight: 800; font-size: 1.15rem; }
+.operations-ligne input { width: 130px; text-align: center; font-size: 1.3rem; font-weight: 800; }
+
+.operations-jauge { display: block; width: 100%; max-width: 700px; margin: 12px auto 4px; }
+.operations-num { font: 800 13px 'Nunito', sans-serif; fill: var(--doux); }
+
+.operations-essais { list-style: none; padding: 0; margin: 12px auto; max-width: 700px; }
+.operations-essais li { padding: 9px 14px; margin: 6px 0; border-radius: 0 10px 10px 0; background: rgba(5, 9, 24, 0.6); border-left: 4px solid var(--rouge); }
+.operations-essais li.bon { border-left-color: var(--vert); }
+.operations-essais b { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 600; }
+
+.operations-regles { grid-template-columns: 1fr; }
+.operations-regles .choix-btn { font-size: 1.02rem; text-align: left; }
+
+.operations-programme { list-style: none; padding: 0; margin: 14px auto; max-width: 520px; display: grid; gap: 8px; }
+.operations-programme li { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 10px 16px; border-radius: 12px; background: #1c2a5e; border: 2px solid #3d55ad; font-weight: 800; }
+.operations-programme b { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.3rem; font-weight: 600; color: var(--orange); }
+
+.operations-champ { display: block; width: 100%; margin: 10px auto; }
+.operations-colonne { fill: transparent; cursor: pointer; }
+.operations-colonne:hover { fill: rgba(255, 255, 255, 0.14); }
+
+.operations-chiffres { display: flex; gap: 22px; justify-content: center; margin: 14px 0; }
+.operations-chiffre { display: grid; justify-items: center; gap: 6px; }
+.operations-chiffre b { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 2.8rem; font-weight: 600; line-height: 1.1; min-width: 70px; text-align: center; padding: 4px 0; border-radius: 12px; background: rgba(5, 9, 24, 0.6); }
+.operations-chiffre span { font-size: 0.8rem; color: var(--doux); }
+.operations-oui { color: var(--vert) !important; font-weight: 800; }
+.operations-non { color: var(--orange) !important; font-weight: 800; }
+.operations-journal { list-style: none; padding: 0; margin: 12px 0 0; color: var(--doux); font-size: 0.92rem; }
+.operations-journal li::before { content: '● '; color: var(--vert); }
+
+/* Fiches à imprimer */
+.operations-deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 28px; margin: 8px 0; }
+.operations-deux-colonnes p { margin: 0.45em 0; }
+.operations-envers { transform: rotate(180deg); font-size: 0.68rem; color: #444; margin-top: 18px; border-top: 1px dashed #999; padding-top: 6px; }
+.operations-grille { width: 100%; margin: 8px 0; }

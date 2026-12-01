@@ -187,8 +187,8 @@ export function QuestionVue({ q, mode, onFini, sansRetour = false }: { q: Questi
             <p className="retour-titre">Exact !</p>
           ) : (
             <>
-              <p className="retour-titre">{erreur!.titre}</p>
-              <p>{erreur!.conseil}</p>
+              <p className="retour-titre"><Riche texte={erreur!.titre} /></p>
+              <p><Riche texte={erreur!.conseil} /></p>
               <p><b>La bonne réponse :</b> <Riche texte={q.kind === 'multi' ? q.attendu.split('|').join(' ; ') : q.attendu} /></p>
             </>
           )}

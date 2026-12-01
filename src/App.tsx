@@ -8,7 +8,7 @@ import { Carnet, Parent } from './ui/suivi'
 import { Fiche, ListeFiches } from './ui/fiches'
 import { EN_LIGNE, useEnLigne } from './moteur/enligne'
 import { Acces, Attente, BandeauSuivi, SuiviVide, Temoin } from './ui/acces'
-import { Demo } from './ui/demo'
+import { Demo, DemoChapitre } from './ui/demo'
 
 /** Compte le temps de travail : seulement quand la page est visible. */
 function useChrono(actif: boolean) {
@@ -80,7 +80,7 @@ export default function App() {
         {page === 'carnet' && <Carnet />}
         {page === 'fiches' && <ListeFiches />}
         {page === 'parent' && <Parent />}
-        {page === 'demo' && import.meta.env.DEV && <Demo />}
+        {page === 'demo' && import.meta.env.DEV && (arg ? <DemoChapitre dossier={arg} /> : <Demo />)}
       </main>
       <footer className="pied-page">Photos : NASA et autres sources libres, créditées sous chaque image · Illustrations de l'Académie : générées par IA (Gemini) · Programme : Bulletin officiel du 5 mars 2026</footer>
     </div>

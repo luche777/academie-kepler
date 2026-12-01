@@ -1,0 +1,64 @@
+/* Chapitre « Puissances » : styles des manipulations et des fiches. Toutes les classes commencent par « puissances- ». */
+
+/* ───────────── Manipulations ───────────── */
+
+.puissances-atelier { margin: 10px 0; }
+.puissances-onglets { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.puissances-onglets .choix-btn { font-size: 1rem; padding: 10px 16px; }
+.puissances-onglets .choix-btn:disabled { opacity: 0.45; }
+
+.puissances-etabli { display: flex; flex-wrap: wrap; gap: 26px; align-items: center; }
+.puissances-etabli > div:last-child { flex: 1; min-width: 260px; }
+.puissances-dessin { width: 240px; max-width: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; }
+.puissances-dessin .figure.cubes { width: 100%; margin: 0; }
+
+.puissances-dalles { display: block; max-width: 100%; flex: none; }
+.puissances-dalle { fill: rgba(79, 216, 255, 0.55); stroke: var(--cyan); stroke-width: 1.5; }
+.puissances-dalle.reserve { fill: rgba(255, 179, 71, 0.55); stroke: var(--orange); }
+.puissances-fantome { fill: none; stroke: var(--orange); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+.puissances-reglage { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-weight: 700; }
+.puissances-reglage b { font-size: 1.7rem; min-width: 1.4em; text-align: center; font-family: 'Fredoka', 'Nunito', sans-serif; }
+.puissances-reglage .touche:disabled { opacity: 0.3; }
+.puissances-atelier .saisie label input { width: 96px; }
+
+.puissances-carnet { border-collapse: collapse; margin: 16px 0 8px; }
+.puissances-carnet td { border: 1px solid var(--bord); padding: 6px 14px; }
+.puissances-carnet td:last-child { font-weight: 800; color: var(--cyan); }
+
+.puissances-a-faire { list-style: none; padding: 0; margin: 12px 0; color: var(--doux); font-size: 0.9rem; }
+.puissances-a-faire li::before { content: '○ '; }
+.puissances-a-faire li.fait { color: var(--vert); }
+.puissances-a-faire li.fait::before { content: '● '; }
+
+.puissances-compte { font-size: 1.15rem; margin-top: 0; }
+.puissances-compte b { color: var(--cyan); }
+.puissances-chaine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 16px 0 4px; }
+.puissances-chaine span { display: inline-flex; align-items: center; }
+.puissances-chaine b { display: inline-grid; place-items: center; min-width: 46px; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--cyan); font-size: 1.2rem; }
+.puissances-chaine i { font-style: normal; font-weight: 800; color: var(--orange); padding: 0 10px; }
+.puissances-chaine i::after { content: ' →'; }
+
+.puissances-memo { display: grid; grid-template-columns: repeat(4, minmax(64px, 110px)); gap: 10px; margin: 6px 0 14px; }
+.puissances-carte { height: 74px; border-radius: 12px; border: 2px solid var(--bord); background: #1c2a5e; color: var(--doux); font-size: 1.5rem; font-weight: 800; }
+.puissances-carte:hover { border-color: var(--cyan); }
+.puissances-carte.ouverte { background: rgba(79, 216, 255, 0.16); border-color: var(--cyan); color: var(--texte); }
+.puissances-carte.trouvee { background: rgba(74, 222, 128, 0.16); border-color: var(--vert); color: var(--texte); cursor: default; }
+.puissances-paires { display: flex; flex-wrap: wrap; gap: 8px; }
+.puissances-paires span { padding: 4px 12px; border-radius: 999px; background: rgba(74, 222, 128, 0.14); font-weight: 800; }
+
+.puissances-chantier { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; margin: 12px 0; padding: 16px; border-radius: 14px; background: rgba(8, 12, 32, 0.6); border: 1px solid var(--bord); }
+.puissances-calculs { grid-template-columns: 1fr; max-width: 620px; }
+.puissances-calculs .choix-btn { font-size: 1.05rem; text-align: left; }
+
+/* ───────────── Fiches à imprimer (noir sur blanc) ───────────── */
+
+.puissances-fiche-quadrillage { display: block; width: 100%; margin: 8px 0; }
+.puissances-fiche-tableau { width: 100%; border-collapse: collapse; margin: 8px 0 4px; }
+.puissances-fiche-tableau th, .puissances-fiche-tableau td { border: 1px solid #555; height: 32px; padding: 2px 6px; font-size: 0.85rem; text-align: center; }
+.puissances-fiche-tableau th:first-child { text-align: left; width: 34%; }
+.puissances-fiche-regles p { margin: 0.3em 0; }
+.puissances-fiche-cartes { display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 12px; }
+.puissances-fiche-cartes div { border: 1px dashed #777; height: 84px; display: grid; place-items: center; font: 600 1.6rem 'Fredoka', 'Nunito', sans-serif; color: #111; }
+.puissances-fiche-cartes .valeur { color: #0b3b8f; }
+.puissances-fiche-lignes { height: 64px; background: repeating-linear-gradient(#fff, #fff 31px, #9aa 31px, #9aa 32px); margin: 4px 0; }

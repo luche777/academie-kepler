@@ -1,0 +1,24 @@
+/* Chapitre « Angles » : styles des manipulations de découverte. */
+
+.angles-curseur { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.angles-curseur > span { min-width: 220px; font-weight: 700; }
+.angles-curseur input[type='range'] { flex: 1; min-width: 180px; max-width: 360px; padding: 0; border: none; background: none; box-shadow: none; accent-color: var(--cyan); }
+
+.angles-mesures { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 12px; }
+.angles-mesures div { background: rgba(5, 9, 24, 0.6); border-radius: 12px; padding: 8px 18px; text-align: center; min-width: 150px; }
+.angles-mesures span { display: block; font-size: 0.8rem; color: var(--doux); }
+.angles-mesures b { font-size: 1.5rem; }
+.angles-mesures .orange b { color: var(--orange); }
+.angles-mesures .bleu b { color: var(--cyan); }
+.angles-mesures .egaux b { color: var(--vert); }
+
+.angles-defi { background: rgba(79, 216, 255, 0.1); border-left: 4px solid var(--cyan); padding: 12px 16px; border-radius: 0 10px 10px 0; font-weight: 700; }
+
+.angles-a-faire { list-style: none; padding: 0; margin: 10px 0; color: var(--doux); font-size: 0.95rem; }
+.angles-a-faire li { margin: 4px 0; }
+.angles-a-faire li::before { content: '○ '; }
+.angles-a-faire li.fait { color: var(--vert); }
+.angles-a-faire li.fait::before { content: '● '; }
+
+.angles-paire { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 6px 0; }
+.angles-paire b { color: var(--cyan); }

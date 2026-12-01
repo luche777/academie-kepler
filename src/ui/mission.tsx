@@ -107,20 +107,20 @@ function Conjecture({ e, suivant }: PropsEtape<De<'conjecture'>>) {
       )}
       {avis && !conclu && (
         <div className="essais">
-          <p>{avis === 'vraie' && !e.vraie ? 'Un scientifique teste avant d\'affirmer. Essaie quelques nombres, y compris des négatifs.' : 'Alors donne un contre-exemple.'} {e.aideContre}</p>
+          <p>{avis === 'vraie' && !e.vraie ? 'Un scientifique teste avant d\'affirmer. Essaie plusieurs nombres : des petits, des grands, des cas particuliers.' : 'Alors donne un contre-exemple.'} <Riche texte={e.aideContre} /></p>
           <div className="saisie">
             <label>a = <input value={a} onChange={(ev) => setA(ev.target.value)} aria-label="a" /></label>
             <label>b = <input value={b} onChange={(ev) => setB(ev.target.value)} aria-label="b" /></label>
             <button className="bouton" disabled={na === null || nb === null} onClick={tester}>Tester</button>
           </div>
-          {essai && <p className="indice">{essai}</p>}
+          {essai && <p className="indice"><Riche texte={essai} /></p>}
           {e.vraie && essai && <button className="lien" onClick={() => setAvis('vraie')}>Je change d'avis : elle est toujours vraie</button>}
         </div>
       )}
       {conclu && (
         <div className="retour">
           <p className="retour-titre">{e.vraie ? 'Elle est vraie.' : 'Contre-exemple trouvé : elle est fausse.'}</p>
-          <p>{e.conclusion}</p>
+          <p><Riche texte={e.conclusion} /></p>
           <button className="bouton" onClick={suivant}>Continuer</button>
         </div>
       )}
@@ -151,7 +151,7 @@ function Ecrit({ e, mission, suivant }: PropsEtape<De<'ecrit'>>) {
     <div className="panneau">
       <p className="surtitre">Défi d'écriture · carnet de chercheur</p>
       <h2>Explique avec tes mots</h2>
-      <p className="consigne">{e.consigne}</p>
+      <p className="consigne"><Riche texte={e.consigne} /></p>
       <div className="deux-colonnes">
         <div>
           <textarea value={texte} onChange={(ev) => { setTexte(ev.target.value); setRetour(null) }} rows={8} placeholder="Écris ici…" spellCheck lang="fr" />
@@ -253,7 +253,7 @@ function Oral({ e, mission, suivant }: PropsEtape<De<'oral'>>) {
     <div className="panneau">
       <p className="surtitre">Défi d'éloquence · {e.duree} secondes pour convaincre</p>
       <h2>À voix haute</h2>
-      <p className="consigne">{e.consigne}</p>
+      <p className="consigne"><Riche texte={e.consigne} /></p>
       <ol className="conseils-oral">
         <li>Prépare-toi une minute : note trois mots-clés sur un brouillon, pas de phrases.</li>
         <li>Parle debout, lentement, en regardant devant toi.</li>
@@ -300,7 +300,7 @@ function Papier({ e, suivant }: PropsEtape<De<'papier'>>) {
     <div className="panneau">
       <p className="surtitre">Papier, crayon, règle</p>
       <h2>{e.titre}</h2>
-      <p className="consigne">{e.consigne}</p>
+      <p className="consigne"><Riche texte={e.consigne} /></p>
       <div className="pied">
         <a className="bouton secondaire" href={`#/fiche/${e.fiche}`} target="_blank" rel="noreferrer">Ouvrir la fiche à imprimer</a>
         {fait ? (
@@ -326,7 +326,7 @@ function CarteGagnee({ e, suivant }: PropsEtape<De<'carte'>>) {
         <Photo nom={c.image} />
         <h2>{c.nom}</h2>
         <p className="epoque">{c.epoque}</p>
-        {c.texte.map((t) => <p key={t}>{t}</p>)}
+        {c.texte.map((t) => <p key={t}><Riche texte={t} /></p>)}
         <p className="discret">{c.legende}</p>
       </div>
       <button className="bouton" onClick={suivant}>Ajouter à ma collection</button>

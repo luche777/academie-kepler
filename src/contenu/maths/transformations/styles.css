@@ -1,0 +1,23 @@
+/* Chapitre « Transformations » : styles des manipulations et des fiches. Toutes les classes commencent par « transformations- ». */
+
+.transformations-curseur { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 6px 0 12px; max-width: 640px; }
+.transformations-curseur input[type='range'] { flex: 1; min-width: 200px; padding: 0; border: none; background: none; accent-color: var(--cyan); height: 28px; }
+.transformations-curseur b { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.4rem; min-width: 64px; text-align: right; }
+.transformations-deux { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .transformations-deux { grid-template-columns: 1fr; } }
+.transformations-tableau { border-collapse: collapse; width: 100%; margin: 10px 0 14px; background: rgba(8, 12, 32, 0.72); }
+.transformations-tableau th, .transformations-tableau td { border: 1px solid var(--bord); padding: 7px 10px; text-align: center; font-size: 0.95rem; }
+.transformations-tableau td { font-weight: 800; font-size: 1.1rem; }
+.transformations-tableau .transformations-bleu { color: var(--cyan); }
+.transformations-tableau .transformations-orange { color: var(--orange); }
+.transformations-compteur { color: var(--doux); font-size: 0.9rem; margin: 0 0 4px; }
+
+/* Fiches à imprimer */
+.transformations-etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0 4px; }
+.transformations-etapes p { font-size: 0.84rem; margin: 2px 0 0; line-height: 1.35; }
+.transformations-etapes svg, .transformations-zone { display: block; width: 100%; border: 1px solid #aaa; border-radius: 4px; }
+.transformations-zone { margin: 6px 0 4px; }
+.transformations-saut { break-before: page; page-break-before: always; }
+.transformations-chasse { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.transformations-chasse th, .transformations-chasse td { border: 1px solid #555; height: 32px; padding: 2px 8px; font-size: 0.85rem; text-align: left; }
+.transformations-chasse th { background: #eef1f7; }

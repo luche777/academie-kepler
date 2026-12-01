@@ -1,0 +1,37 @@
+/* Chapitre « Fonctions » : styles des manipulations de découverte. Toutes les classes commencent par « fonctions- ». */
+
+.fonctions-ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.fonctions-ligne .touche { width: 42px; height: 42px; font-size: 1.1rem; }
+.fonctions-pris { opacity: 0.35; }
+.fonctions-choisi { border-color: var(--cyan) !important; background: rgba(79, 216, 255, 0.2) !important; color: var(--cyan); }
+
+.fonctions-reglage { display: grid; grid-template-columns: auto auto auto; gap: 8px; align-items: center; justify-items: center; }
+.fonctions-reglage span { grid-column: 1 / -1; font-size: 0.8rem; color: var(--doux); }
+.fonctions-reglage b { font-family: 'Fredoka', sans-serif; font-size: 1.6rem; min-width: 44px; text-align: center; }
+
+.fonctions-table { border-collapse: collapse; margin: 12px 0; background: rgba(8, 12, 32, 0.72); border-radius: 12px; overflow: hidden; }
+.fonctions-table th, .fonctions-table td { border: 1px solid var(--bord); padding: 8px 14px; text-align: center; font-size: 1.05rem; min-width: 54px; }
+.fonctions-table th { background: rgba(79, 216, 255, 0.13); font-weight: 800; text-align: left; }
+.fonctions-table td.ok { color: var(--vert); }
+.fonctions-table td.non { color: var(--rouge); }
+.fonctions-table input { width: 64px; text-align: center; font-weight: 800; padding: 0.3em 0.2em; }
+.fonctions-table td.ok input { border-color: var(--vert); color: var(--vert); }
+
+.fonctions-formule { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; gap: 14px; align-items: flex-end; }
+.fonctions-formule > span { padding-bottom: 8px; }
+
+.fonctions-releve { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: start; margin-top: 10px; }
+.fonctions-echelle { width: 100%; background: rgba(8, 12, 32, 0.72); border: 1px solid var(--bord); border-radius: 14px; }
+.fonctions-mesures { display: flex; gap: 12px; flex-wrap: wrap; }
+.fonctions-mesures div { background: rgba(5, 9, 24, 0.6); border-radius: 12px; padding: 8px 18px; text-align: center; min-width: 150px; }
+.fonctions-mesures span { display: block; font-size: 0.8rem; color: var(--doux); }
+.fonctions-mesures b { font-size: 1.6rem; font-family: 'Fredoka', sans-serif; }
+
+.fonctions-histoires { grid-template-columns: 1fr; }
+.fonctions-histoires .choix-btn { font-size: 1rem; text-align: left; }
+.fonctions-questions p { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+@media (max-width: 720px) {
+  .fonctions-releve { grid-template-columns: 1fr; }
+  .fonctions-echelle { max-width: 220px; margin: 0 auto; }
+}

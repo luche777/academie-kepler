@@ -1,0 +1,47 @@
+/* Chapitre « Probabilités » : styles des manipulations de découverte et des fiches. Toutes les classes commencent par « probabilites- ». */
+
+.probabilites-evt { font-size: 1.05rem; margin: 6px 0 10px; }
+.probabilites-evt b { color: var(--orange); font-size: 1.2rem; }
+
+/* L'échelle, de l'impossible au certain */
+.probabilites-axe { display: block; width: 100%; margin: 4px 0 0; }
+.probabilites-zones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 2px 0 14px; align-items: start; }
+.probabilites-zones > div { display: flex; flex-direction: column; gap: 6px; }
+.probabilites-zones .choix-btn { font-size: 0.95rem; padding: 12px 6px; min-height: 66px; }
+.probabilites-pose { font-size: 0.8rem; text-align: center; padding: 5px 8px; border-radius: 10px; border: 1px solid var(--vert); background: rgba(74, 222, 128, 0.14); }
+
+/* Tableaux d'effectifs */
+.probabilites-table { border-collapse: collapse; margin: 10px auto; }
+.probabilites-table th, .probabilites-table td { border: 1px solid var(--bord); padding: 7px 14px; text-align: center; }
+.probabilites-table th { background: rgba(79, 216, 255, 0.1); font-weight: 800; }
+.probabilites-table td.probabilites-oui, .probabilites-table tr.probabilites-oui td, .probabilites-table tr.probabilites-oui th { color: var(--orange); font-weight: 800; background: rgba(255, 179, 71, 0.12); }
+.probabilites-table td.probabilites-barre { min-width: 190px; padding: 6px 8px; }
+.probabilites-barre i { display: block; height: 16px; min-width: 2px; border-radius: 6px; background: var(--cyan); }
+.probabilites-table tr.probabilites-oui .probabilites-barre i { background: var(--orange); }
+
+.probabilites-bilan { background: rgba(79, 216, 255, 0.1); border-left: 4px solid var(--cyan); padding: 12px 16px; border-radius: 0 10px 10px 0; font-weight: 700; }
+
+/* L'urne à composer */
+.probabilites-reglages { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin: 12px 0; }
+.probabilites-reglage { display: grid; grid-template-columns: auto auto auto; gap: 10px; align-items: center; justify-items: center; }
+.probabilites-reglage span { grid-column: 1 / -1; font-size: 0.85rem; color: var(--doux); }
+.probabilites-reglage b { font-family: 'Fredoka', sans-serif; font-size: 1.8rem; min-width: 56px; text-align: center; }
+.probabilites-reglage .touche:disabled { opacity: 0.35; }
+.probabilites-urne { display: block; width: 100%; max-width: 580px; margin: 6px auto 14px; background: rgba(5, 9, 24, 0.6); border: 2px solid var(--bord); border-top: none; border-radius: 0 0 46px 46px; }
+
+/* Le simulateur de lancers */
+.probabilites-boutons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.probabilites-boutons .bouton { padding: 0.5em 1.1em; font-size: 0.98rem; }
+.probabilites-courbe { display: block; width: 100%; margin: 8px 0; background: rgba(8, 12, 32, 0.72); border: 1px solid var(--bord); border-radius: 14px; }
+.probabilites-journal { font-size: 0.9rem; color: var(--doux); padding-left: 1.4em; margin: 8px 0; }
+.probabilites-journal b { color: var(--texte); }
+.probabilites-a-faire { list-style: none; padding: 0; color: var(--doux); font-size: 0.92rem; }
+.probabilites-a-faire li::before { content: '○ '; }
+.probabilites-a-faire li.fait { color: var(--vert); }
+.probabilites-a-faire li.fait::before { content: '● '; }
+
+/* Fiches à imprimer */
+.probabilites-fiche-cases td { height: 34px; width: 10%; vertical-align: top; font-size: 0.62rem; color: #777; padding: 1px 4px; }
+.probabilites-fiche-batons td { height: 30px; }
+.probabilites-fiche-batons tr:first-child td { height: 74px; }
+.probabilites-fiche-echelle { display: block; width: 100%; margin: 26px 0 6px; }

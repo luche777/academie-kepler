@@ -5,6 +5,7 @@ import type { Figure, Question } from '../moteur/types'
 import { frac } from '../moteur/nombres'
 import { couple, expression, fraction, multi, numerique, qcm, texte } from '../moteur/verif'
 import { QuestionVue } from './questions'
+import { WIDGETS } from '../contenu'
 import { FigureVue } from './figures'
 
 const base = { gen: 'demo', obj: 'demo.1', explication: `Explication avec une fraction : ${frac(3, 4)} + ${frac(1, 4)} = 1.` }
@@ -74,6 +75,26 @@ export function Demo() {
       <div className="panneau"><QuestionVue key={n} q={QUESTIONS[n]} mode="echauffement" onFini={() => setN((n + 1) % QUESTIONS.length)} /></div>
       <h2 className="titre-section">Figures</h2>
       {FIGURES.map((f, i) => <div key={i} className="panneau"><FigureVue figure={f} /></div>)}
+    </div>
+  )
+}
+
+/** Toutes les manipulations d'un chapitre, l'une sous l'autre (adresse #/demo/<dossier>), pour les essayer à la main. */
+export function DemoChapitre({ dossier }: { dossier: string }) {
+  const [faits, setFaits] = useState<string[]>([])
+  const noms = Object.keys(WIDGETS).filter((n) => n.startsWith(`${dossier}-`))
+  return (
+    <div className="page">
+      <h1>Manipulations : {dossier}</h1>
+      {noms.map((n) => {
+        const W = WIDGETS[n]
+        return (
+          <div key={n} className="panneau" id={n}>
+            <p className="surtitre">{n} {faits.includes(n) && '· TERMINÉE (onFait appelé)'}</p>
+            <W onFait={() => setFaits((f) => [...f, n])} />
+          </div>
+        )
+      })}
     </div>
   )
 }

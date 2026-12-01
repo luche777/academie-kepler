@@ -1,0 +1,51 @@
+/* Chapitre « Statistiques » : styles des manipulations de découverte et des fiches à imprimer. */
+
+/* ───── Mission 1 : le dépouillement ───── */
+.statistiques-urne { text-align: center; margin: 6px 0 14px; min-height: 132px; }
+.statistiques-urne p { margin: 4px 0; }
+.statistiques-bulletin { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 2rem; padding: 12px 38px; background: #fdfaf0; color: #1b2340; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+.statistiques-depouillement { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+.statistiques-table { width: 100%; border-collapse: collapse; background: rgba(8, 12, 32, 0.72); border-radius: 12px; overflow: hidden; }
+.statistiques-table th, .statistiques-table td { border: 1px solid var(--bord); padding: 8px 12px; text-align: center; }
+.statistiques-table thead th { background: rgba(79, 216, 255, 0.13); font-size: 0.85rem; }
+.statistiques-table td b { font-family: 'Fredoka', sans-serif; font-size: 1.4rem; }
+.statistiques-table tr.actif { cursor: pointer; }
+.statistiques-table tr.actif:hover { background: rgba(79, 216, 255, 0.12); }
+.statistiques-ligne { background: none; border: none; font-weight: 800; font-size: 1.15rem; padding: 4px 6px; }
+.statistiques-batons { display: block; width: 150px; height: 39px; margin: 0 auto; }
+.statistiques-batons line { stroke: var(--texte); stroke-width: 2.4; stroke-linecap: round; }
+.statistiques-diagramme { display: block; width: 100%; max-width: 340px; background: rgba(8, 12, 32, 0.72); border: 1px solid var(--bord); border-radius: 14px; }
+.statistiques-diagramme text { fill: #c5cdea; font-size: 11px; font-weight: 700; }
+.statistiques-diagramme rect { transition: y 0.2s, height 0.2s; }
+.statistiques-grille { stroke: rgba(130, 165, 255, 0.2); stroke-width: 1; }
+
+/* ───── Mission 2 : trois représentations ───── */
+.statistiques-vues { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.statistiques-vues .bouton.actif { background: var(--cyan); color: #04223a; }
+
+/* ───── Mission 3 : la balance des moyennes ───── */
+.statistiques-balance svg { display: block; width: 100%; max-width: 440px; margin: 8px auto; }
+.statistiques-cube { fill: #2a6f97; stroke: #9fd8f5; stroke-width: 1.5; }
+.statistiques-sol { stroke: #e8ecff; stroke-width: 2; }
+.statistiques-compte { fill: var(--texte); font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 600; }
+.statistiques-colonne { fill: transparent; cursor: pointer; }
+.statistiques-colonne:hover { fill: rgba(79, 216, 255, 0.1); }
+.statistiques-colonne.fige { cursor: default; }
+.statistiques-colonne.fige:hover { fill: transparent; }
+.statistiques-niveau { stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 7 6; }
+
+@media (max-width: 760px) {
+  .statistiques-depouillement { grid-template-columns: 1fr; }
+}
+
+/* ───── Fiches à imprimer (noir sur blanc) ───── */
+.statistiques-fiche-duo { display: flex; gap: 26px; align-items: flex-start; }
+.statistiques-fiche-duo > div { flex: 1; min-width: 0; }
+.statistiques-fiche-duo h2 { margin-top: 0.9em; }
+.statistiques-fiche-duo svg { display: block; width: 100%; max-width: 300px; margin: 4px 0; }
+.statistiques-fiche-tableau { width: 100%; border-collapse: collapse; margin: 6px 0; }
+.statistiques-fiche-tableau th, .statistiques-fiche-tableau td { border: 1px solid #555; height: 27px; padding: 1px 8px; font-size: 0.82rem; text-align: center; }
+.statistiques-fiche-tableau th:first-child { text-align: left; width: 26%; }
+.statistiques-fiche-large { display: block; width: 100%; margin: 4px 0; }
+.statistiques-fiche-lignes { height: 64px; background: repeating-linear-gradient(#fff, #fff 31px, #9aa 31px, #9aa 32px); margin: 2px 0 6px; }
+.statistiques-fiche-lignes.une { height: 32px; }

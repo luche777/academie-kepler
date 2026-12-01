@@ -1,0 +1,26 @@
+/* Chapitre « Triangles » : les manipulations de découverte. */
+.triangles-manip { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; margin-top: 12px; }
+@media (max-width: 820px) { .triangles-manip { grid-template-columns: 1fr; } }
+.triangles-dessin { display: block; width: 100%; background: rgba(8, 12, 32, 0.72); border: 1px solid var(--bord); border-radius: 14px; }
+.triangles-cote > :first-child { margin-top: 0; }
+.triangles-trait { fill: none; stroke: #e8ecff; stroke-width: 2.2; stroke-linejoin: round; }
+.triangles-nom { fill: #e8ecff; font-weight: 800; font-size: 16px; text-anchor: middle; font-family: 'Fredoka', 'Nunito', sans-serif; }
+.triangles-cote-txt { fill: #c5cdea; font-weight: 700; font-size: 14px; text-anchor: middle; }
+.triangles-table { stroke: #8b93b8; stroke-width: 2; stroke-dasharray: 6 5; }
+.triangles-curseur { display: block; font-size: 0.9rem; color: var(--doux); margin-bottom: 12px; }
+.triangles-curseur input { display: block; width: 100%; padding: 0; margin-top: 6px; accent-color: var(--cyan); border: 0; background: none; }
+.triangles-jetons { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.triangles-jetons .jeton { font-size: 1.05rem; padding: 8px 14px; }
+.triangles-poutre { stroke: #e8ecff; stroke-width: 7; stroke-linecap: round; transition: all 0.25s; }
+.triangles-poutre.attente { stroke: #8b93b8; }
+.triangles-poutre.ferme { stroke: var(--vert); }
+.triangles-poutre.plat { stroke: var(--orange); }
+.triangles-poutre.ouvert { stroke: var(--rouge); }
+.triangles-quadrillage { stroke: rgba(130, 165, 255, 0.17); stroke-width: 1; }
+.triangles-rectangle { fill: rgba(255, 179, 71, 0.08); stroke: var(--orange); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.triangles-rail { stroke: #8b93b8; stroke-width: 1.5; stroke-dasharray: 3 5; }
+.triangles-voile { fill: rgba(79, 216, 255, 0.3); stroke: var(--cyan); stroke-width: 2.2; stroke-linejoin: round; }
+.triangles-hauteur { stroke: var(--orange); stroke-width: 2; stroke-dasharray: 5 4; }
+.triangles-part.une { fill: rgba(79, 216, 255, 0.35); }
+.triangles-part.deux { fill: rgba(244, 114, 182, 0.35); }
+.triangles-coupe { stroke: var(--orange); stroke-width: 3; stroke-linecap: round; }

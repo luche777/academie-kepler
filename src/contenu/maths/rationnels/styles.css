@@ -1,0 +1,60 @@
+/* Chapitre « Nombres rationnels » : styles des manipulations (bandes de fractions) et des fiches. */
+
+.rationnels-svg { display: block; width: 100%; max-width: 760px; margin: 12px auto; }
+.rationnels-fond { fill: rgba(255, 255, 255, 0.05); }
+.rationnels-cadre { fill: none; stroke: #e8ecff; stroke-width: 2.4; pointer-events: none; }
+.rationnels-trait { stroke: rgba(232, 236, 255, 0.55); stroke-width: 1.2; }
+.rationnels-trait.gros { stroke: #e8ecff; stroke-width: 2.4; }
+.rationnels-texte { fill: var(--doux); font-size: 15px; font-weight: 700; }
+.rationnels-texte.fort { fill: var(--texte); font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 17px; }
+.rationnels-guide { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 5; pointer-events: none; }
+.rationnels-repere { fill: var(--rouge); }
+.rationnels-repere.ok { fill: var(--vert); }
+
+/* Le mur de fractions */
+.rationnels-brique { fill: rgba(255, 255, 255, 0.07); stroke: rgba(130, 165, 255, 0.45); stroke-width: 1.5; cursor: pointer; transition: fill 0.15s; }
+.rationnels-brique:hover { stroke: var(--cyan); }
+.rationnels-brique.ref { fill: var(--cyan); }
+.rationnels-brique.egale { fill: var(--vert); }
+.rationnels-brique.autre { fill: var(--orange); }
+
+.rationnels-defi { background: rgba(79, 216, 255, 0.1); border-left: 4px solid var(--cyan); padding: 12px 16px; border-radius: 0 10px 10px 0; font-weight: 700; }
+.rationnels-duel { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 2.2rem; text-align: center; margin: 6px 0 12px; color: #fff; }
+
+/* Réglages : recouper les parts, choisir un nombre de parts */
+.rationnels-reglages { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rationnels-reglage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 6px 0; }
+.rationnels-reglage span { font-size: 0.92rem; color: var(--doux); }
+.rationnels-reglages .rationnels-reglage span { flex-basis: 100%; text-align: center; }
+.rationnels-reglage b { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.7rem; min-width: 44px; text-align: center; }
+.rationnels-egalite { text-align: center; font-size: 1.35rem; font-weight: 800; margin: 2px 0 8px; }
+.rationnels-egalite.bleu { color: var(--cyan); }
+.rationnels-egalite.orange { color: var(--orange); }
+.rationnels-curseur { display: grid; gap: 4px; max-width: 640px; margin: 4px auto 12px; font-weight: 700; }
+.rationnels-curseur b { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.4rem; color: var(--cyan); }
+.rationnels-curseur input { width: 100%; padding: 0; border: 0; background: none; box-shadow: none; accent-color: var(--cyan); height: 28px; }
+.rationnels-reponse { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.rationnels-reponse input { width: 84px; text-align: center; font-size: 1.3rem; font-weight: 800; padding: 0.25em 0.4em; margin-bottom: 4px; }
+
+/* Le schéma du réservoir */
+.rationnels-case { stroke: #e8ecff; stroke-width: 1.6; cursor: pointer; transition: fill 0.15s; }
+.rationnels-case:hover { stroke: #fff; stroke-width: 3; }
+.rationnels-pinceaux { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0; }
+.rationnels-pinceau { padding: 8px 16px; border-radius: 12px; border: 3px solid transparent; font-weight: 800; color: #04223a; opacity: 0.6; }
+.rationnels-pinceau.vert { background: var(--vert); }
+.rationnels-pinceau.orange { background: var(--orange); }
+.rationnels-pinceau.actif { border-color: #fff; opacity: 1; }
+.rationnels-etat { list-style: none; padding: 0; margin: 8px 0; color: var(--doux); }
+.rationnels-etat li { margin: 4px 0; }
+.rationnels-etat li::before { content: '○ '; }
+.rationnels-etat li.ok { color: var(--vert); }
+.rationnels-etat li.ok::before { content: '● '; }
+
+@media (max-width: 700px) { .rationnels-reglages { grid-template-columns: 1fr; } }
+
+/* Fiches à imprimer */
+.rationnels-fiche h2 { margin: 0.9em 0 0.2em; }
+.rationnels-fiche p { margin: 0.35em 0; }
+.rationnels-fiche-bandes { width: 100%; margin: 6px 0 2px; }
+.rationnels-fiche .rationnels-fiche-ligne { display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 4px 0; font-size: 1.1rem; align-items: center; }
+.rationnels-fiche-ligne > span { white-space: nowrap; }

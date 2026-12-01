@@ -41,21 +41,13 @@ export const ERREURS: Record<string, { titre: string; conseil: string }> = {
     titre: 'Le cas particulier de zéro',
     conseil: 'Zéro est à la fois positif et négatif, mais il n\'est ni strictement positif ni strictement négatif.',
   },
-  vocabulaire: {
+  'relatifs-vocabulaire': {
     titre: 'Un mot du vocabulaire à revoir',
     conseil: 'Positif : supérieur ou égal à 0. Strictement positif : supérieur à 0. Pareil pour négatif.',
   },
   ecriture: {
     titre: 'Une règle d\'écriture à revoir',
     conseil: 'Deux signes ne se suivent jamais : on met des parenthèses. Et « + (−3) » devient « − 3 », « − (−3) » devient « + 3 ».',
-  },
-  calcul: {
-    titre: 'Une erreur de calcul',
-    conseil: 'Refais le calcul étape par étape, en écrivant chaque ligne dans ton cahier.',
-  },
-  modele: {
-    titre: 'Le calcul choisi ne correspond pas à la situation',
-    conseil: 'Relis l\'énoncé et dis avec tes mots ce qui se passe : est-ce que ça monte, est-ce que ça descend, cherche-t-on un écart ?',
   },
 }
 
@@ -118,16 +110,16 @@ const contexte: Generateur = () => {
 }
 
 const AFFIRMATIONS: { t: string; v: boolean; err: string; e: string; obj: number }[] = [
-  { t: '−3 est un nombre strictement négatif.', v: true, err: 'vocabulaire', e: '−3 est inférieur à 0 : il est strictement négatif.', obj: 3 },
+  { t: '−3 est un nombre strictement négatif.', v: true, err: 'relatifs-vocabulaire', e: '−3 est inférieur à 0 : il est strictement négatif.', obj: 3 },
   { t: '0 est un nombre strictement positif.', v: false, err: 'zero', e: 'Strictement positif veut dire « supérieur à 0 ». Or 0 n\'est pas supérieur à 0.', obj: 3 },
   { t: '0 est à la fois positif et négatif.', v: true, err: 'zero', e: 'Positif veut dire « supérieur ou égal à 0 », négatif « inférieur ou égal à 0 » : 0 est les deux.', obj: 3 },
-  { t: '2,5 est un nombre relatif.', v: true, err: 'vocabulaire', e: 'Les nombres relatifs sont les nombres positifs ET les nombres négatifs : 2,5 en fait partie.', obj: 1 },
-  { t: 'Tous les nombres relatifs sont négatifs.', v: false, err: 'vocabulaire', e: 'Les nombres relatifs regroupent les positifs et les négatifs. 7 est un nombre relatif.', obj: 1 },
-  { t: '−0,5 est un nombre positif.', v: false, err: 'vocabulaire', e: '−0,5 est inférieur à 0 : il est négatif (et même strictement négatif).', obj: 3 },
-  { t: 'Un nombre strictement négatif est toujours inférieur à 0.', v: true, err: 'vocabulaire', e: 'C\'est la définition : strictement négatif veut dire inférieur à 0.', obj: 3 },
-  { t: '+4 et 4 désignent le même nombre.', v: true, err: 'vocabulaire', e: 'Le signe + peut ne pas s\'écrire : +4 = 4.', obj: 1 },
+  { t: '2,5 est un nombre relatif.', v: true, err: 'relatifs-vocabulaire', e: 'Les nombres relatifs sont les nombres positifs ET les nombres négatifs : 2,5 en fait partie.', obj: 1 },
+  { t: 'Tous les nombres relatifs sont négatifs.', v: false, err: 'relatifs-vocabulaire', e: 'Les nombres relatifs regroupent les positifs et les négatifs. 7 est un nombre relatif.', obj: 1 },
+  { t: '−0,5 est un nombre positif.', v: false, err: 'relatifs-vocabulaire', e: '−0,5 est inférieur à 0 : il est négatif (et même strictement négatif).', obj: 3 },
+  { t: 'Un nombre strictement négatif est toujours inférieur à 0.', v: true, err: 'relatifs-vocabulaire', e: 'C\'est la définition : strictement négatif veut dire inférieur à 0.', obj: 3 },
+  { t: '+4 et 4 désignent le même nombre.', v: true, err: 'relatifs-vocabulaire', e: 'Le signe + peut ne pas s\'écrire : +4 = 4.', obj: 1 },
   { t: 'Un nombre positif est toujours strictement positif.', v: false, err: 'zero', e: 'Contre-exemple : 0 est positif, mais il n\'est pas strictement positif.', obj: 3 },
-  { t: '−12 est un nombre relatif.', v: true, err: 'vocabulaire', e: 'Les nombres négatifs comme −12 sont des nombres relatifs.', obj: 1 },
+  { t: '−12 est un nombre relatif.', v: true, err: 'relatifs-vocabulaire', e: 'Les nombres négatifs comme −12 sont des nombres relatifs.', obj: 1 },
 ]
 
 const vocabulaire: Generateur = (_niveau, obj) => {

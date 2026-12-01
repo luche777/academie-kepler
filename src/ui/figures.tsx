@@ -332,20 +332,20 @@ function Cubes({ figure }: { figure: Extract<Figure, { type: 'cubes' }> }) {
 function UnBloc({ bloc }: { bloc: Bloc }) {
   if (bloc.b === 'repeter')
     return (
-      <div className="bloc controle">
+      <div className="fig-bloc controle">
         <span>répéter <b>{bloc.fois}</b> fois</span>
-        <div className="bloc-corps">{bloc.corps.map((x, i) => <UnBloc key={i} bloc={x} />)}</div>
+        <div className="fig-bloc-corps">{bloc.corps.map((x, i) => <UnBloc key={i} bloc={x} />)}</div>
       </div>
     )
   if (bloc.b === 'si')
     return (
-      <div className="bloc controle">
+      <div className="fig-bloc controle">
         <span>si <b>{bloc.condition}</b> alors</span>
-        <div className="bloc-corps">{bloc.alors.map((x, i) => <UnBloc key={i} bloc={x} />)}</div>
-        {bloc.sinon && <><span>sinon</span><div className="bloc-corps">{bloc.sinon.map((x, i) => <UnBloc key={i} bloc={x} />)}</div></>}
+        <div className="fig-bloc-corps">{bloc.alors.map((x, i) => <UnBloc key={i} bloc={x} />)}</div>
+        {bloc.sinon && <><span>sinon</span><div className="fig-bloc-corps">{bloc.sinon.map((x, i) => <UnBloc key={i} bloc={x} />)}</div></>}
       </div>
     )
-  return <div className={`bloc ${bloc.b}`}><Riche texte={bloc.txt} /></div>
+  return <div className={`fig-bloc ${bloc.b}`}><Riche texte={bloc.txt} /></div>
 }
 
 // ───────────── L'entrée ─────────────

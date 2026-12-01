@@ -1,0 +1,55 @@
+/* Chapitre « La pensée informatique » : les ateliers de programmation (rover, machine à calculer, traceur) et les fiches. */
+
+/* Dans les figures « blocs » du socle, une règle plus ancienne de styles.css (.bloc de la « machine à simplifier »)
+   grossit le texte et ajoute une bordure : on rend aux blocs de programme leur taille prévue. */
+.figure-blocs .bloc { font-family: inherit; font-size: inherit; border: 0; transition: none; }
+
+.informatique-atelier { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 26px; align-items: start; margin-top: 12px; }
+@media (max-width: 820px) { .informatique-atelier { grid-template-columns: 1fr; } }
+.informatique-atelier .defi { margin-top: 0; }
+
+.informatique-terrain { display: block; width: 100%; background: rgba(8, 12, 32, 0.72); border: 1px solid var(--bord); border-radius: 14px; }
+.informatique-case { fill: none; stroke: rgba(130, 165, 255, 0.22); stroke-width: 1; }
+.informatique-rocher { fill: #4a5273; stroke: #8b93b8; stroke-width: 2; }
+.informatique-base { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 5 5; }
+.informatique-balise { fill: var(--orange); stroke: #fff; stroke-width: 2; }
+.informatique-balise.vue { fill: var(--vert); }
+.informatique-rover { fill: var(--cyan); stroke: #06263a; stroke-width: 2; stroke-linejoin: round; }
+.informatique-rover.choc { fill: var(--rouge); }
+.informatique-trace { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.informatique-origine { fill: #fff; }
+.informatique-attente { fill: var(--doux); font-size: 13px; font-weight: 700; }
+
+.informatique-palette { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.informatique-pile, .informatique-suite, .informatique-corps { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.informatique-pile { margin: 12px 0 8px; }
+.informatique-bloc { padding: 7px 13px; border-radius: 9px; color: #fff; background: #4c97ff; font-weight: 700; font-size: 0.95rem; text-align: left; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22); }
+.informatique-bloc.evenement { background: #d9a300; border-radius: 16px 16px 9px 9px; }
+.informatique-bloc.variable { background: #ff8c1a; }
+.informatique-bloc.entree { background: #2ba7c9; }
+.informatique-bloc.sortie { background: #9966ff; }
+.informatique-bloc.controle { background: #cf8b17; padding: 8px 10px 10px 13px; display: flex; flex-direction: column; gap: 5px; }
+.informatique-bloc.actif { outline: 3px solid #fff; outline-offset: 1px; }
+button.informatique-bloc:hover:not(:disabled) { filter: brightness(1.15); }
+button.informatique-bloc:disabled { opacity: 0.45; }
+.informatique-corps { margin-left: 8px; padding: 4px 0 4px 8px; border-left: 4px solid rgba(0, 0, 0, 0.25); min-height: 30px; }
+.informatique-vide { font-size: 0.86rem; color: var(--doux); font-weight: 600; padding: 4px 2px; }
+.informatique-bloc .informatique-vide { color: #fff5dd; }
+.informatique-plus { width: 28px; height: 28px; border-radius: 8px; background: rgba(0, 0, 0, 0.28); color: #fff; font-weight: 800; margin: 0 5px; line-height: 1; }
+.informatique-plus:disabled { opacity: 0.35; }
+.informatique-bloc b { display: inline-block; min-width: 2.2em; text-align: center; background: #fff; color: #1b2340; border-radius: 999px; padding: 0 8px; }
+
+.informatique-table { border-collapse: collapse; margin: 12px 0; width: 100%; }
+.informatique-table th, .informatique-table td { border: 1px solid var(--bord); padding: 8px 12px; text-align: center; }
+.informatique-table th { text-align: left; font-size: 0.9rem; background: rgba(79, 216, 255, 0.1); }
+.informatique-table td { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.3rem; min-width: 64px; }
+.informatique-table td.bon { color: var(--vert); }
+.informatique-table td.mauvais { color: var(--rouge); }
+
+/* Fiches à imprimer */
+.informatique-fiche-grille { display: block; width: 100%; margin: 6px 0 2px; }
+.informatique-fiche-programme { font-family: 'Courier New', monospace; font-size: 0.92rem; border-left: 3px solid #111; padding-left: 10px; margin: 6px 0; }
+.informatique-fiche-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.informatique-fiche-cases { width: 100%; border-collapse: collapse; margin: 6px 0; }
+.informatique-fiche-cases td { border: 1px solid #555; height: 30px; padding: 2px 8px; font-size: 0.85rem; }
+.informatique-fiche-cases td:first-child { width: 34px; text-align: center; color: #555; }
