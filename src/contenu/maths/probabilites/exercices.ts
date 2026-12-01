@@ -443,7 +443,7 @@ const hasard: Generateur = (niv) => {
       () => { const k = alea(1, 6); return { c: `Tu lances un dé spécial dont les six faces portent toutes le nombre ${k}, et tu regardes le nombre obtenu.`, alea: false, e: `Toutes les faces portent le ${k} : tu obtiendras forcément ${k}. Un seul résultat est possible, ce n'est pas une expérience aléatoire.` } },
       () => { const a = alea(15, 60); return { c: `Tu tires, sans regarder, un jeton dans un sac qui contient ${a} jetons bleus et 1 seul jeton orange, puis tu regardes sa couleur.`, alea: true, e: 'Le jeton sera très probablement bleu, mais il peut aussi être orange : on ne peut pas en être sûr. C\'est bien une expérience aléatoire.' } },
       () => { const n = alea(5, 12); return { c: `Un sac contient ${n} jetons bleus, numérotés de 1 à ${n}. Tu en tires un sans regarder et tu lis son numéro.`, alea: true, e: `La couleur est connue d'avance, mais pas le numéro : ${n} résultats sont possibles. C'est une expérience aléatoire.` } },
-      () => { const n = alea(5, 12); return { c: `Un sac contient ${n} jetons bleus, numérotés de 1 à ${n}. Tu en tires un sans regarder et tu regardes seulement sa couleur.`, alea: false, e: 'Tous les jetons sont bleus : quelle que soit la suite, tu verras du bleu. Pour la couleur, un seul résultat est possible.' } },
+      () => { const n = alea(5, 12); return { c: `Un sac contient ${n} jetons bleus, numérotés de 1 à ${n}. Tu en tires un sans regarder et tu regardes seulement sa couleur.`, alea: false, e: 'Tous les jetons sont bleus : quel que soit le jeton tiré, tu verras du bleu. Pour la couleur, un seul résultat est possible : ce n\'est pas une expérience aléatoire.' } },
       () => ({ c: 'Tu lances une pièce de farces et attrapes qui a deux côtés « pile », et tu regardes le côté visible.', alea: false, e: 'Les deux côtés sont des « pile » : le résultat est forcément pile. Ce n\'est pas une expérience aléatoire.' }),
     ],
   )()
@@ -572,7 +572,7 @@ const sansMemoire: Generateur = (niv) => {
   if (niv <= 1) {
     const k = alea(3, 7), cote = pile() ? 'pile' : 'face'
     const C = ['« Pile » a plus de chances de sortir', '« Face » a plus de chances de sortir', '« Pile » et « face » ont exactement la même chance']
-    const debut = choix([`${nom} lance une pièce équilibrée et obtient ${k} fois de suite « ${cote} ».`, `Une pièce équilibrée vient de tomber ${k} fois de suite sur « ${cote} ».`, `Avant ${k} matchs de suite, la pièce équilibrée de l'arbitre est tombée sur « ${cote} ».`])
+    const debut = choix([`${nom} lance une pièce équilibrée et obtient ${k} fois de suite « ${cote} ».`, `Une pièce équilibrée vient de tomber ${k} fois de suite sur « ${cote} ».`, `Lors des ${k} derniers matchs, la pièce équilibrée de l'arbitre est tombée à chaque fois sur « ${cote} ».`])
     return {
       gen: 'sans-memoire', obj: O(1), kind: 'qcm',
       consigne: `${debut} Au lancer suivant, que peut-on dire ?`,
@@ -954,8 +954,8 @@ const echelle: Generateur = (niv, obj) => {
       () => sac(5, alea(1, 4), 0.1),
       () => roueC(10, alea(1, 9), 0.1),
       () => roueC(5, alea(1, 4), 0.1),
-      () => { const k = alea(2, 8); return { c: de(10).action, ev: `obtenir un nombre strictement supérieur à ${k}`, fav: 10 - k, total: 10, pas: 0.1, detail: `${10 - k} issue${pl(10 - k)} sur 10 ${10 - k > 1 ? 'conviennent' : 'convient'} (de ${k + 1} à 10)` } },
-      () => { const k = alea(2, 9); return { c: de(10).action, ev: `obtenir un nombre inférieur ou égal à ${k}`, fav: k, total: 10, pas: 0.1, detail: `${k} issues sur 10 conviennent (de 1 à ${k})` } },
+      () => { const k = alea(2, 8); return { c: de(10).action, ev: `obtenir un nombre strictement supérieur à ${k}`, fav: 10 - k, total: 10, pas: 0.1, detail: `${10 - k} issue${pl(10 - k)} sur 10 ${10 - k > 1 ? 'conviennent' : 'convient'} (${k === 8 ? '9 et 10' : `de ${k + 1} à 10`})` } },
+      () => { const k = alea(2, 9); return { c: de(10).action, ev: `obtenir un nombre inférieur ou égal à ${k}`, fav: k, total: 10, pas: 0.1, detail: `${k} issues sur 10 conviennent (${k === 2 ? '1 et 2' : `de 1 à ${k}`})` } },
     ] : [
       () => sac(20, 2 * alea(1, 9), 0.1),
       () => sac(30, 3 * alea(1, 9), 0.1),
@@ -1089,7 +1089,7 @@ const tableau: Generateur = (niv) => {
     const i = alea(0, k - 1), connus = e.filter((_, j) => j !== i), somme = N - e[i]
     return {
       ...base, kind: 'nombre', figure: table(e.map((v, j) => (j === i ? '?' : `${v}`)), true),
-      consigne: `${intro} Un effectif a été effacé. Lequel ?`,
+      consigne: `${intro} Un effectif a été effacé. Quelle est sa valeur ?`,
       attendu: `${e[i]}`,
       verifier: numerique(e[i], (r) => (r === somme ? 'lecture' : undefined)),
       explication: `La somme des effectifs doit être égale à ${N}. Les effectifs connus font ${connus.join(' + ')} = ${somme}. Il manque donc ${N} − ${somme} = ${e[i]}.`,

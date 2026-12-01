@@ -790,7 +790,7 @@ const exprimerPourcentage: Generateur = (niv) => {
     const noms = ['Aya', 'Noé', 'Inès', 'Malo'], i = alea(0, 3), pct = arrondi((100 * voix[i]) / t)
     return nombre(
       'exprimer-pourcentage', O(2),
-      `À l'élection des délégués, ${t} élèves ont voté : ${noms.map((n, j) => `${n} a obtenu ${voix[j]} voix`).join(', ')}. Quel est le pourcentage de voix de ${noms[i]} ?`,
+      `À l'élection des délégués, ${t} élèves ont voté : ${noms.map((n, j) => `${n} a obtenu ${voix[j]} voix`).join(', ')}. Quel est le pourcentage de voix ${/^[AEIOUÉÈ]/.test(noms[i]) ? 'd\'' : 'de '}${noms[i]} ?`,
       pct, '%',
       `${voix[i]} voix sur ${t} : ${voix[i]} ÷ ${t} = ${nb(voix[i] / t)}. Pour l'écrire en pourcentage, on multiplie par 100 : ${nb(pct)} %.`,
       piege(voix[i], t), { indice },
@@ -1003,7 +1003,7 @@ function questionGraphe(gen: string, obj: string, niv: number, nuage: boolean): 
   else if (genre === 'decale') {
     const a = g.pts.find((q) => g.pts.some((r) => egal(r[0], 2 * q[0])))!, b = g.pts.find((r) => egal(r[0], 2 * a[0]))!
     explication = `Les points sont alignés, mais la droite qui passe par ces points coupe l'axe vertical en (0 ; ${nb(g.ordonneeOrigine)}), pas à l'origine. Ce n'est pas une situation de proportionnalité : quand l'abscisse double (de ${nb(a[0])} à ${nb(b[0])}), l'ordonnée ne double pas (de ${nb(a[1])} à ${nb(b[1])}).`
-  } else explication = `Les points ne sont pas tous sur une même droite : par exemple, le point ${pt(g.intrus)} s'écarte de la ligne des autres. Ce n'est pas une situation de proportionnalité.`
+  } else explication = `Les points ne sont pas tous sur une même droite : par exemple, le point ${pt(g.intrus)} s'écarte de la ligne ${niv <= 1 ? 'que forment la plupart des autres' : 'des autres'}. Ce n'est pas une situation de proportionnalité.`
   const erreurs = genre === 'decale' ? { [CHOIX_GRAPHE.prop]: E('origine') } : genre === 'brise' ? { [CHOIX_GRAPHE.prop]: E('alignement'), [CHOIX_GRAPHE.decale]: E('alignement') } : {}
   return {
     gen, obj, kind: 'qcm',

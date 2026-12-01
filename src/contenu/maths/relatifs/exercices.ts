@@ -2,7 +2,7 @@
 // Chaque générateur est rattaché à un objectif officiel du programme (nombres-relatifs.1 à .13).
 
 import type { Generateur, Question, Verdict } from '../../../moteur/types'
-import { alea, choix, egal, fmt, lire, melange, par, pile, r2, relatif } from '../../../moteur/nombres'
+import { alea, choix, egal, fmt, lire, melange, nb, par, pile, r2, relatif } from '../../../moteur/nombres'
 import { tirer } from '../../outils'
 
 const O = (n: number | string) => `nombres-relatifs.${n}`
@@ -76,7 +76,7 @@ const contexte: Generateur = () => {
     },
     () => {
       const n = alea(12, 48) * 100
-      return { c: `Un volcan martien culmine à ${n} m au-dessus du niveau de référence. Quelle est son altitude ?`, v: n, u: 'm', e: `Au-dessus du niveau de référence, l'altitude est positive : ${n} m.` }
+      return { c: `Un volcan martien culmine à ${nb(n)} m au-dessus du niveau de référence. Quelle est son altitude ?`, v: n, u: 'm', e: `Au-dessus du niveau de référence, l'altitude est positive : ${nb(n)} m.` }
     },
     () => ({ c: 'Vercingétorix se rend à Jules César à Alésia, 52 ans avant J.-C. Sur une frise chronologique, quelle année écrit-on ?', v: -52, u: '', e: 'Les années avant J.-C. s\'écrivent avec un nombre négatif : −52.' }),
     () => {
@@ -102,7 +102,7 @@ const contexte: Generateur = () => {
     consigne: s.c,
     kind: 'nombre',
     unite: s.u,
-    attendu: `${fmt(s.v)}${s.u ? ` ${s.u}` : ''}`,
+    attendu: `${nb(s.v)}${s.u ? ` ${s.u}` : ''}`,
     verifier: numerique(s.v),
     explication: s.e,
     indice: 'Au-dessus ou au-dessous de zéro ? Le signe du nombre le dit.',
@@ -236,7 +236,7 @@ const comparer: Generateur = (niv) => {
     attendu: `${fmt(a)} ${bonne} ${fmt(b)}`,
     solution: bonne,
     verifier: qcm(bonne, deuxNegatifs ? 'ordre-negatifs' : 'ordre'),
-    explication: `Sur la droite graduée, ${fmt(Math.min(a, b))} est à gauche de ${fmt(Math.max(a, b))}, donc ${fmt(Math.min(a, b))} < ${fmt(Math.max(a, b))}.${deuxNegatifs ? ' Entre deux nombres négatifs, le plus grand est le plus proche de zéro.' : ' Un nombre négatif est toujours plus petit qu\'un nombre positif.'}`,
+    explication: `Sur la droite graduée, ${fmt(Math.min(a, b))} est à gauche de ${fmt(Math.max(a, b))}, donc ${fmt(Math.min(a, b))} < ${fmt(Math.max(a, b))}.${a === 0 || b === 0 ? ' Un nombre négatif est toujours plus petit que 0.' : deuxNegatifs ? ' Entre deux nombres négatifs, le plus grand est le plus proche de zéro.' : ' Un nombre négatif est toujours plus petit qu\'un nombre positif.'}`,
     indice: 'Imagine les deux nombres sur la droite graduée : lequel est le plus à gauche ?',
   }
 }
@@ -437,7 +437,7 @@ const probleme: Generateur = (niv) => {
     },
     () => {
       const h = alea(20, 88) * 100, f = alea(10, 109) * 100
-      return { c: `Un sommet s'élève à ${h} m. Une fosse océanique descend à ${fmt(-f)} m. Quel est l'écart d'altitude entre les deux ?`, v: h + f, u: 'm', calc: `${h} − (${fmt(-f)}) = ${h} + ${f} = ${h + f}`, autre: h - f }
+      return { c: `Un sommet s'élève à ${nb(h)} m. Une fosse océanique descend à ${nb(-f)} m. Quel est l'écart d'altitude entre les deux ?`, v: h + f, u: 'm', calc: `${nb(h)} − (${nb(-f)}) = ${nb(h)} + ${nb(f)} = ${nb(h + f)}`, autre: h - f }
     },
     () => {
       const d = -alea(1, 4), n = alea(3, 9)
@@ -456,7 +456,7 @@ const probleme: Generateur = (niv) => {
     gen: 'probleme', obj: O(13), kind: 'nombre',
     consigne: p.c,
     unite: p.u,
-    attendu: `${fmt(p.v)}${p.u ? ` ${p.u}` : ''}`,
+    attendu: `${nb(p.v)}${p.u ? ` ${p.u}` : ''}`,
     verifier: numerique(p.v, (r) => (egal(r, p.autre) ? 'modele' : egal(r, -p.v) ? 'signe' : undefined)),
     explication: `Le calcul : ${p.calc}.`,
     indice: 'Écris d\'abord le calcul qui traduit la situation, puis effectue-le.',

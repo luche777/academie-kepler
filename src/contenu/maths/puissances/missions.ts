@@ -187,7 +187,7 @@ export const MISSIONS: Mission[] = [
         id: 'puissances-3',
         titre: 'Calculer avec des puissances',
         points: [
-          'Dans un calcul sans parenthèses, on effectue d\'abord les puissances, puis les multiplications, puis les additions et les soustractions.',
+          'Dans un calcul sans parenthèses, on effectue d\'abord les puissances, puis les multiplications et les divisions, puis les additions et les soustractions.',
           'L\'exposant ne porte que sur le nombre placé juste devant lui : dans 3 × 2², seul le 2 est au carré.',
           'On écrit une ligne par étape, en recopiant ce qui n\'est pas encore calculé.',
           'Pour calculer une expression littérale, on remplace la lettre par le nombre donné, puis on calcule avec les mêmes priorités.',

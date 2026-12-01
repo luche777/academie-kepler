@@ -15,7 +15,7 @@ export const CARTES: Record<string, CarteSavant> = {
     image: 'manuscrit-bakhshali',
     legende: 'Le manuscrit de Bakhshali, un très ancien texte mathématique indien.',
     texte: [
-      'Vers 628, le mathématicien et astronome indien Brahmagupta écrit les premières règles connues pour calculer avec les nombres négatifs.',
+      'Vers 628, le mathématicien et astronome indien Brahmagupta écrit l\'une des plus anciennes listes complètes de règles pour calculer avec les nombres négatifs et avec zéro.',
       'Il appelle les nombres positifs des « fortunes » et les nombres négatifs des « dettes ». Sa règle : une dette plus une dette donne une dette.',
       'En Europe, mille ans plus tard, de grands savants refusaient encore ces nombres « absurdes ». Toi, tu sais déjà t\'en servir.',
     ],

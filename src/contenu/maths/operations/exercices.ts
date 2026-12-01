@@ -1040,7 +1040,9 @@ const multVocabulaire: Generateur = (niv) => {
     attendu: bons.join('|'),
     verifier: cocher(bons, (enTrop) => (retenues.some((x) => x.inverse && enTrop.includes(x.t)) ? 'operations-multiple-diviseur' : enTrop.length ? 'calcul' : 'operations-liste-incomplete')),
     explication: `${retenues.map((x) => `${x.v ? 'Vrai' : 'Faux'} : ${x.e}`).join('. ')}.`,
-    indice: `Cherche d'abord si ${n} est dans la table de ${d}, puis dans celle de ${e}.`,
+    indice: retenues.some((x) => x.t === `${e} est un diviseur de ${n}`)
+      ? `Cherche d'abord si ${n} est dans la table de ${d}, puis dans celle de ${e}.`
+      : `Cherche d'abord si ${n} est dans la table de ${d}. Puis, pour chaque phrase, demande-toi qui est le multiple et qui est le diviseur.`,
   }
 }
 

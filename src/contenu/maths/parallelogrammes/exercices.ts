@@ -1570,12 +1570,13 @@ function problemeAuHasard(niv: number): Probleme {
       }
     }
     default: {
-      const c = choix([25, 50]), n1 = choix([12, 16, 20, 24, 32]), n2 = choix([8, 12, 16, 20])
+      // n1 ≥ n2 : la longueur n'est jamais plus petite que la largeur.
+      const c = choix([25, 50]), n1 = choix([12, 16, 20, 24, 32]), n2 = choix([8, 12, 16, 20].filter((k) => k < n1))
       const L = (n1 * c) / 100, l = (n2 * c) / 100
       return {
         c: `Dans un jeu de construction, chaque bloc vu de dessus est un carré de ${c} cm de côté. Tu poses une plateforme rectangulaire de ${n1} blocs sur ${n2} blocs. Quelle est son aire, en m² ?`,
         v: arrondi(L * l, 4), u: 'm²',
-        e: `Longueur : ${n1} × ${c} = ${n1 * c} cm = ${N(L)} m. Largeur : ${n2} × ${c} = ${n2 * c} cm = ${N(l)} m. Aire : ${N(L)} × ${N(l)} = ${N(L * l)} m².`,
+        e: `Longueur : ${n1} × ${c} = ${N(n1 * c)} cm = ${N(L)} m. Largeur : ${n2} × ${c} = ${N(n2 * c)} cm = ${N(l)} m. Aire : ${N(L)} × ${N(l)} = ${N(L * l)} m².`,
         pieges: [[n1 * n2, 'modele'], [(n1 * c * n2 * c) / 100, E('conversion-aire')], [n1 * c * n2 * c, 'unite'], [2 * (L + l), E('perimetre')]],
         indice: 'Calcule d\'abord la longueur et la largeur de la plateforme en mètres.',
       }

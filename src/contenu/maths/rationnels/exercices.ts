@@ -304,7 +304,7 @@ const tri: Generateur = (niv) => {
   const mot = plus ? 'plus grandes' : 'plus petites'
   const reference = niv <= 1 ? '1' : f(ref)
   const explication =
-    niv <= 1 ? `Une fraction est plus grande que 1 quand son numérateur est plus grand que son dénominateur, et plus petite que 1 dans le cas contraire. Les fractions ${mot} que 1 sont donc : ${bons.map(f).join(' ; ')}.`
+    niv <= 1 ? `Une fraction est plus grande que 1 quand son numérateur est plus grand que son dénominateur, et plus petite que 1 dans le cas contraire. ${bons.length === 1 ? `La seule fraction ${plus ? 'plus grande' : 'plus petite'} que 1 est donc ${f(bons[0])}` : `Les fractions ${mot} que 1 sont donc : ${bons.map(f).join(' ; ')}`}.`
     : niv === 2 ? `On compare chaque numérateur à la moitié du dénominateur : ${cs.map((x) => `${f(x)} ${signe(x, ref)} ${f(ref)} car ${x[0]} ${signe(x, ref)} ${fmt(x[1] / 2)}`).join(' ; ')}.`
     : `On écrit ${f(ref)} avec le dénominateur de chaque fraction, puis on compare les numérateurs : ${cs.map((x) => `${f(x)} ${signe(x, ref)} ${f(sur(ref, x[1]))}`).join(' ; ')}.`
   return {

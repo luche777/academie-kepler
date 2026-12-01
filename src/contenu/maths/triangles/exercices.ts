@@ -815,7 +815,7 @@ const aireProbleme: Generateur = (niv) => {
         (r) => (egal(r, 4 * c * h) ? 'triangles-aire-moitie' : egal(r, (c * h) / 2) ? 'modele' : undefined),
         `Un triangle : ${c} × ${h} ÷ 2 = ${(c * h) / 2} m². La voile entière : 4 × ${(c * h) / 2} = ${c * c} m². On retrouve bien l'aire du carré : ${c} × ${c} = ${c * c}.`, { indice: 'Calcule l\'aire d\'un seul triangle, puis multiplie.' })
     },
-    () => nombre(G, 4, 'Chaque face de la grande pyramide de Khéops est un triangle d\'environ 230 m de base et 186 m de hauteur. Quelle est l\'aire d\'une face ?', 21390, 'm²', moitie(42780),
+    () => nombre(G, 4, 'À sa construction, chaque face de la grande pyramide de Khéops était un triangle d\'environ 230 m de base et 186 m de hauteur. Quelle était l\'aire d\'une face ?', 21390, 'm²', moitie(42780),
       `Aire = base × hauteur ÷ 2 = 230 × 186 ÷ 2 = 115 × 186 = ${nb(21390)} m². C'est à peu près la surface de trois terrains de football.`),
     () => {
       const b = alea(8, 20), h = alea(3, 9)
@@ -924,7 +924,7 @@ const natureDroite: Generateur = (niv) => {
     : cas === 'mediatrice' ? `Il coupe le côté [${B}${C}] en son milieu et à angle droit, sans passer par le sommet ${A} : c'est la médiatrice de [${B}${C}].`
     : cas === 'double' ? `Il part du sommet ${A}, arrive au milieu du côté opposé (petits traits) et il est perpendiculaire à ce côté (petit carré) : c'est à la fois une médiane et une hauteur. Cela n'arrive que si ${A}${B} = ${A}${C}, c'est-à-dire dans un triangle isocèle en ${A}.`
     : `Il part du sommet ${A} et il est perpendiculaire à la droite (${B}${C}) : c'est une hauteur. Elle tombe à l'extérieur du triangle parce que l'angle de sommet ${B} est obtus.`
-  return unChoix('nature-droite', 7, `Dans le triangle ${noms.join('')}, que représente le tracé orange ?`, niv >= 3 ? C4 : C4.slice(0, 3), bonne, 'triangles-droites', explication,
+  return unChoix('nature-droite', 7, `Dans le triangle ${noms.join('')}, que représente le tracé orange ?${niv >= 3 ? ' Choisis la réponse la plus précise.' : ''}`, niv >= 3 ? C4 : C4.slice(0, 3), bonne, 'triangles-droites', explication,
     { figure: f.figure, indice: 'Pose-toi deux questions : passe-t-il par un sommet ? Que dit le codage à l\'endroit où il touche le côté : angle droit, milieu, ou les deux ?' })
 }
 

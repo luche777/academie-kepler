@@ -163,8 +163,9 @@ function verifPi(k: number, dec: number, pieges: [number, string][] = []) {
 
 /** « 25 × 3,14 = 78,5 », suivi de l'arrondi quand il change quelque chose. */
 function calculPi(k: number, a: number, dec: number, u: string) {
-  const brut = arrondi(k * 3.14, 4)
-  return `${nb(k)} × 3,14 = ${nb(brut)}${egal(brut, a) ? ` ${u}` : `, soit environ ${nb(a)} ${u} (arrondi ${PRECISIONS[dec]})`}`
+  // k a au plus 4 décimales (9,15 × 9,15 = 83,7225) : k × 3,14 en a au plus 6, qu'il faut toutes écrire après « = ».
+  const brut = arrondi(k * 3.14, 6)
+  return `${nb(k)} × 3,14 = ${nb(brut, 6)}${egal(brut, a) ? ` ${u}` : `, soit environ ${nb(a)} ${u} (arrondi ${PRECISIONS[dec]})`}`
 }
 
 // ───────────────────────── Objectif 1 : perspective cavalière, vocabulaire des solides ─────────────────────────
@@ -1355,8 +1356,8 @@ const cubesVues: Generateur = (niv) => {
     face: { nom: 'de face', v: somme(colonnes), e: `Vue de face, chaque colonne (de gauche à droite) montre autant de carrés que sa pile la plus haute : ${addition(colonnes)} carrés.` },
     droite: { nom: 'de droite', v: somme(rangees), e: `Vue de droite, chaque rangée (du fond vers l'avant) montre autant de carrés que sa pile la plus haute : ${addition(rangees)} carrés.` },
     dessous: { nom: 'de dessous', v: piles, e: `Vue de dessous, on voit le dessous de chaque pile : un carré par pile, soit ${piles} carrés. C'est le même nombre que pour la vue de dessus.` },
-    derriere: { nom: 'de derrière', v: somme(colonnes), e: `Vue de derrière, chaque colonne montre autant de carrés que sa pile la plus haute, comme de face (mais dans l'ordre inverse) : ${addition(colonnes)} carrés.` },
-    gauche: { nom: 'de gauche', v: somme(rangees), e: `Vue de gauche, chaque rangée montre autant de carrés que sa pile la plus haute, comme de droite (mais dans l'ordre inverse) : ${addition(rangees)} carrés.` },
+    derriere: { nom: 'de derrière', v: somme(colonnes), e: `Vue de derrière, chaque colonne montre autant de carrés que sa pile la plus haute, comme pour la vue de face (mais dans l'ordre inverse) : ${addition(colonnes)} carrés.` },
+    gauche: { nom: 'de gauche', v: somme(rangees), e: `Vue de gauche, chaque rangée montre autant de carrés que sa pile la plus haute, comme pour la vue de droite (mais dans l'ordre inverse) : ${addition(rangees)} carrés.` },
   }
   const vue = vues[niv <= 1 ? choix(['dessus', 'face'] as const) : niv === 2 ? choix(['dessus', 'face', 'droite'] as const) : choix(['droite', 'dessous', 'derriere', 'gauche'] as const)]
   return {

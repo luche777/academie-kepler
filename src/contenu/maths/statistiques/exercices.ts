@@ -1023,7 +1023,7 @@ const echelleBarres: Generateur = (niv) => {
       consigne: `Tu traces un diagramme en barres à la règle, avec cette échelle : 1 cm de hauteur pour ${k} ${u}. Quelle hauteur, en centimètres, donnes-tu à la barre qui représente ${v} ${u} ?`,
       attendu: `${fmt(h)} cm`,
       verifier: numerique(h, (x) => (egal(x, v) || egal(x, v * k) ? E('echelle') : undefined)),
-      explication: `Chaque centimètre représente ${k} ${u}. ${v} ÷ ${k} = ${fmt(h)} : la barre mesure ${fmt(h)} cm (${Math.floor(h)} cm pour ${Math.floor(h) * k} ${u}, et encore un demi-centimètre pour les ${k / 2} qui restent).`,
+      explication: `Chaque centimètre représente ${k} ${u}. ${v} ÷ ${k} = ${fmt(h)} : la barre mesure ${fmt(h)} cm (${Math.floor(h)} cm pour ${Math.floor(h) * k} ${u}, et encore un demi-centimètre pour ${k === 2 ? `le dernier ${u.slice(0, -1)}` : `les ${k / 2} qui restent`}).`,
       indice: `Combien de fois ${k} dans ${v} ? Le résultat n'est pas forcément un nombre entier.`,
     }
   }
@@ -1032,7 +1032,7 @@ const echelleBarres: Generateur = (niv) => {
   if (s3 >= 10) u = choix(['visiteurs', 'points', 'spectateurs'])
   const H = choix([8, 10, 12])
   const M = s3 * alea(Math.floor((s2 * H) / s3) + 1, H)
-  const nomme = (s: number) => `1 carreau pour ${s} ${u}`
+  const nomme = (s: number) => `1 carreau pour ${s} ${s === 1 ? u.slice(0, -1) : u}`
   return {
     gen: 'echelle-barres', obj: O(4), kind: 'qcm',
     consigne: `Tu veux tracer un diagramme en barres. La plus grande valeur à représenter est ${M} ${u}, et ta feuille n'a que ${H} carreaux de hauteur. Quelle échelle choisir pour que la plus grande barre tienne sur la feuille ?`,
@@ -1150,14 +1150,14 @@ const choisirRepresentation: Generateur = (niv) => {
   const forme = alea(1, 3)
   if (forme === 1) {
     // Un diagramme circulaire pour une évolution : pourquoi est-ce un mauvais choix ?
-    const [quoi, court] = choix([
-      ['la température de chaque jour de la semaine', 'les températures'],
-      ['le score d\'un joueur à chacune de ses dix parties', 'les scores'],
-      ['l\'altitude d\'un drone à chaque minute de son vol', 'les altitudes'],
-      ['la taille d\'un enfant à chacun de ses anniversaires', 'les tailles'],
-      ['la vitesse d\'une fusée à chaque seconde du décollage', 'les vitesses'],
+    const [quoi, court, releves] = choix([
+      ['la température de chaque jour de la semaine', 'les températures', 'relevées'],
+      ['le score d\'un joueur à chacune de ses dix parties', 'les scores', 'relevés'],
+      ['l\'altitude d\'un drone à chaque minute de son vol', 'les altitudes', 'relevées'],
+      ['la taille d\'un enfant à chacun de ses anniversaires', 'les tailles', 'relevées'],
+      ['la vitesse d\'une fusée à chaque seconde du décollage', 'les vitesses', 'relevées'],
     ])
-    const bonne = `Parce que ${court} relevées ne sont pas les parts d'un total.`
+    const bonne = `Parce que ${court} ${releves} ne sont pas les parts d'un total.`
     return {
       ...base,
       consigne: `Un journal a représenté ${quoi} par un diagramme circulaire. Pourquoi est-ce un mauvais choix ?`,
@@ -1291,7 +1291,7 @@ const moyenne: Generateur = (niv) => {
 
 const MANQUES = [
   { min: 6, max: 19, u: '', debut: (n: number, m: string) => `${choix(PRENOMS)} veut avoir exactement ${m} de moyenne sur ${n} contrôles notés sur 20.`, connus: (n: number, l: string) => `Ses ${n - 1} premières notes sont : ${l}.`, q: 'Quelle note lui faut-il au dernier contrôle ?' },
-  { min: 0, max: 7, u: 'buts', debut: (n: number, m: string) => `En ${n} matchs, une équipe a marqué en moyenne ${m} buts par match.`, connus: (n: number, l: string) => `Buts marqués lors des ${n - 1} premiers matchs : ${l}.`, q: 'Combien de buts a-t-elle marqués au dernier match ?' },
+  { min: 0, max: 7, u: 'buts', debut: (n: number, m: string) => `En ${n} matchs, une équipe a marqué en moyenne ${m} ${Number(m.replace(',', '.')) < 2 ? 'but' : 'buts'} par match.`, connus: (n: number, l: string) => `Buts marqués lors des ${n - 1} premiers matchs : ${l}.`, q: 'Combien de buts a-t-elle marqués au dernier match ?' },
   { min: 20, max: 90, u: 'points', debut: (n: number, m: string) => `Un joueur a fait ${n} parties, avec un score moyen de ${m} points.`, connus: (n: number, l: string) => `Ses scores aux ${n - 1} premières parties : ${l}.`, q: 'Quel est son score à la dernière partie ?' },
   { min: 8, max: 28, u: '°C', debut: (n: number, m: string) => `Sur ${n} jours, la température moyenne à midi est de ${m} °C.`, connus: (n: number, l: string) => `Températures des ${n - 1} premiers jours, en °C : ${l}.`, q: 'Quelle température a-t-on relevée le dernier jour ?' },
 ]

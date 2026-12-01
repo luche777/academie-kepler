@@ -699,7 +699,7 @@ const reduire: Generateur = (niv) => {
         [(x) => A * x * x + B, 'litteral-carre-double'],
       ),
     }),
-    explication: `${regroupeX}${regroupeN} On obtient ${axb(A, B)}.${xSeul ? ' N\'oublie pas : x tout seul, c\'est 1x.' : ''}${B !== 0 ? ` On s'arrête là : ${axb(A, 0)} et ${fmt(Math.abs(B))} ne sont pas des termes semblables.` : ''}`,
+    explication: `${regroupeX}${regroupeN} On obtient ${axb(A, B)}.${xSeul ? ' N\'oublie pas : x tout seul, c\'est 1x.' : ''}${B !== 0 ? ` On s'arrête là : ${axb(A, 0)} et ${B < 0 ? '−' : ''}${fmt(Math.abs(B))} ne sont pas des termes semblables.` : ''}`,
     indice: 'Regroupe d\'un côté les termes en x, de l\'autre les nombres seuls. Chaque terme garde le signe placé devant lui.',
   }
 }
